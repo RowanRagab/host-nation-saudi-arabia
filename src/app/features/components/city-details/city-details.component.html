@@ -1,0 +1,102 @@
+<div class="details-container">
+    <div class="inner">
+        <div class="row d-flex justify-content-center align-items-center gap-0">
+            <div class="col-md-9">
+                <div class="">
+                    <div id="mapDiv" style="width: 100%; font-size: 16px !important;"></div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="city-card ">
+                    <div class="inner fw-bold text-center mt-2 pt-3 d-flex justify-content-center align-items-center">
+                        Al-Ula
+                    </div>
+                    <div class="inner">
+                        <hr style="color: rgb(0, 255, 0);">
+                    </div>
+                    <div>
+                        <div class="slider-container inner">
+
+                            <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                                <div class="carousel-inner">
+                                  <div class="carousel-item" [class.active]="i === 0" *ngFor="let item of sliderImgs; let i = index">
+                                    <img [src]="item?.img" class="d-block rounded-3 w-100" [alt]="item.title">
+                                  </div>
+                                </div>
+                                <div class="btn-container">
+                                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Previous</span>
+                                      </button>
+                                      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="visually-hidden">Next</span>
+                                      </button>
+                                </div>
+                              </div>
+                            </div>
+
+                            <div class="list inner">
+                                <p *ngFor="let item of items">
+                                    <span (click)="getUserData(item.id)" [ngClass]="{'active': selectedUserData}">
+                                        <span>{{ item.title }}</span>
+                                        <span>{{ item.count }}</span>
+                                    </span>
+                                </p>
+                              </div>
+                    </div>
+                    <div class="w-100 d-flex justify-content-end align-items-end">
+                        <div class="background w-75">
+                            <img src="/assets/images/city_details/card_bg.svg" class="w-100 h-75" alt="">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute-card" [class.transition-card]="selectedUserData">
+            <div class="inner fw-bold text-center mt-2 pt-3 d-flex justify-content-center align-items-center">
+              {{ selectedUserData?.title }}
+            </div>
+            <div class="inner">
+              <hr style="color: rgb(0, 255, 0);">
+            </div>
+            <div class="user-card-container">
+              <div id="userCardContainer" class="carousel slide inner" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                  <div class="carousel-item position-relative rounded-4" [class.active]="i === 0" *ngFor="let item of selectedUserData?.images; let i = index">
+                    <img [src]="item" class="rounded-3 w-100">
+                    <div
+                      class="rounded-3 layout px-4 w-100 position-absolute fs-6 d-flex flex-column justify-content-end align-items-start"
+                      style="inset: 0; background: rgba(0, 0, 0, 0.5); color: white; z-index: 10;">
+                      <h4>Al-Ula - {{ selectedUserData?.title }}</h4>
+                      <p>Activate the ‘celebrate in your football...</p>
+                      <div class="row w-75">
+                        <div class="col-6">
+                          <strong>Time:</strong> 10:43 PM
+                        </div>
+                        <div class="col-6">
+                          <strong>Duration:</strong> 1 H
+                        </div>
+                        <div class="col-6">
+                          <strong>Stakeholder:</strong> GEA
+                        </div>
+                        <hr>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="btn-container" *ngIf="selectedUserData?.images?.length > 1">
+                  <button class="carousel-control-prev" type="button" data-bs-target="#userCardContainer" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#userCardContainer" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,276 @@
+import { GeoJSON } from 'geojson';
+import { AfterViewInit, Component, Inject, NgZone, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+
+// amCharts imports
+import * as am5 from "@amcharts/amcharts5";
+import * as am5map from "@amcharts/amcharts5/map";
+import am5geodata_saudiArabia from "@amcharts/amcharts5-geodata/saudiArabiaLow";
+import { MapPointData } from '../../../core/interfaces/map-point-data';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-city-details',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './city-details.component.html',
+  styleUrls: ['./city-details.component.scss']
+})
+export class CityDetailsComponent implements AfterViewInit {
+  constructor(
+    private router:Router,
+    @Inject(PLATFORM_ID) private platformId: Object, private zone: NgZone
+  ) { }
+  sliderImgs = [
+    { img: '/assets/images/city_details/slider_img/slider_1.svg', title: 'slider 1' },
+    { img: '/assets/images/city_details/slider_img/slider_2.svg', title: 'slider 2' },
+    { img: '/assets/images/city_details/slider_img/slider_3.svg', title: 'slider 3' },
+    { img: '/assets/images/city_details/slider_img/slider_4.svg', title: 'slider 4' },
+  ];
+
+  items = [
+    { title: 'Drone Shows', count: '01' , id:1 },
+    { title: 'Social Media', count: '02',id:2 },
+    { title: 'Physical Activation', count: '01',id:3 },
+    { title: 'Celebrate your shirt', count: '02',id:4 }
+  ];
+  itemsUsers: any = [
+    { 
+      images: [
+        '/assets/images/city_details/user_sliders/user_1.svg',
+      ], 
+      title: 'Drone Shows', 
+      itemId: 1 
+    },
+    { 
+      images: [
+        '/assets/images/city_details/slider_img/slider_1.svg',
+      ], 
+      title: 'Social Media', 
+      itemId: 2 
+    },
+    { 
+      images: [
+        '/assets/images/city_details/user_sliders/user_2.svg',
+        '/assets/images/city_details/user_sliders/user_3.svg'
+      ], 
+      title: 'Physical Activation' ,
+      itemId: 3 
+    },
+    { 
+      images: [
+        '/assets/images/city_details/user_sliders/user_3.svg',
+        '/assets/images/city_details/user_sliders/user_2.svg',
+      ], 
+      title: 'Celebrate your shirt',
+      itemId: 4 
+    }
+  ];
+  userId: number | string | null = null;
+  selectedUserData: any = null;
+  
+  getUserData(id: number | string | null) {
+    this.userId = id;
+    this.selectedUserData = this.itemsUsers.find((item: { itemId: string | number | null; }) => item.itemId === this.userId);
+  }
+  private root!: am5.Root;
+
+
+  // Run code only in the browser
+  browserOnly(f: () => void) {
+    if (isPlatformBrowser(this.platformId)) {
+      this.zone.runOutsideAngular(() => f());
+    }
+  }
+
+  ngAfterViewInit() {
+    this.browserOnly(() => {
+      this.root = am5.Root.new("mapDiv");
+  
+      // Create the map chart
+      const chart = this.root.container.children.push(
+        am5map.MapChart.new(this.root, {
+          panX: "none",
+          panY: "none",
+          projection: am5map.geoMercator(),
+        })
+      );
+  
+      // Make the map background transparent
+      const backgroundSeries = chart.series.push(am5map.MapPolygonSeries.new(this.root, {}));
+      backgroundSeries.mapPolygons.template.setAll({
+        fill: am5.color(0x0000), // Set the map background to white (or transparent)
+        fillOpacity: 0, // Make the background transparent
+        strokeOpacity: 0,
+      });
+  
+      // Add main polygon series for Saudi Arabia
+      const polygonSeries = chart.series.push(
+        am5map.MapPolygonSeries.new(this.root, { geoJSON: am5geodata_saudiArabia })
+      );
+      polygonSeries.mapPolygons.template.setAll({
+        tooltipText: "{name}",
+        fill: am5.color(0x000000), // Set the fill color (can be any color, it will be transparent due to fillOpacity)
+        fillOpacity: 0, // Set the fill opacity to 0 for transparency
+        stroke: am5.color(0x30132d), // Set the stroke to transparent (optional, just in case)
+        strokeWidth: 0, // Remove the border by setting stroke width to 0
+      });
+      // Add point series for cities
+      const pointSeries = chart.series.push(am5map.MapPointSeries.new(this.root, {}));
+      const colorSet = am5.ColorSet.new(this.root, {});
+  
+      pointSeries.bullets.push(() => {
+        const container = am5.Container.new(this.root, {
+          tooltipText: "{title}",
+          cursorOverStyle: "pointer",
+        });
+      
+        container.events.on("click", (e) => {
+          const dataContext = e.target.dataItem?.dataContext as MapPointData;
+          if (dataContext?.url) {
+            window.location.href = dataContext.url;
+          }
+        });
+      
+        // Create an animated square instead of a circle
+        const square = container.children.push(
+          am5.Rectangle.new(this.root, {
+            width: 3, // Set the width of the square
+            height: 3, // Set the height of the square
+            fill: am5.color(0x00ff00), // Set the square color to green
+            strokeOpacity: 0, // Make the stroke (border) transparent
+            strokeWidth: 0, // Ensure there's no border by setting stroke width to 0
+            centerX: am5.p50, // Center the square horizontally
+            centerY: am5.p50, // Center the square vertically
+          })
+        );
+      
+        // Add animations to the square
+        square.animate({
+          key: "scale",
+          from: 1,
+          to: 7, // Increased scaling for visibility
+          duration: 1000,
+          easing: am5.ease.out(am5.ease.cubic),
+          loops: Infinity,
+        });
+      
+        square.animate({
+          key: "opacity",
+          from: 1,
+          to: 0.2, // Adjust opacity to create a fading effect
+          duration:1000,
+          easing: am5.ease.out(am5.ease.cubic),
+          loops: Infinity,
+        });
+      
+        return am5.Bullet.new(this.root, { sprite: container });
+      });
+  
+      // Add city markers for Saudi Arabia
+      const cities = [
+        { title: "Riyadh", latitude: 24.7136, longitude: 46.6753 },
+        { title: "Jeddah", latitude: 21.4858, longitude: 39.1925 },
+        { title: "Mecca", latitude: 21.3891, longitude: 39.8579 },
+        { title: "Dammam", latitude: 26.4207, longitude: 50.0888 },
+        { title: "Medina", latitude: 24.5247, longitude: 39.5692 },
+        { title: "Tabuk", latitude: 28.3830, longitude: 36.5662 },
+        { title: "Taif", latitude: 21.2854, longitude: 40.4267 },
+        { title: "Khobar", latitude: 26.2172, longitude: 50.1971 },
+        { title: "Abha", latitude: 18.2164, longitude: 42.5053 },
+        { title: "Najran", latitude: 17.5661, longitude: 44.2236 },
+        { title: "Hail", latitude: 27.5114, longitude: 41.7208 },
+        { title: "Al Baha", latitude: 20.0129, longitude: 41.4677 },
+        { title: "Jazan", latitude: 16.8892, longitude: 42.5511 },
+        { title: "Arar", latitude: 30.9753, longitude: 41.0381 },
+        { title: "Al Qassim", latitude: 26.3367, longitude: 43.9735 },
+        { title: "Al Khobar", latitude: 26.2187, longitude: 50.2000 },
+        { title: "Buraidah", latitude: 26.3595, longitude: 43.9745 },
+        { title: "Sakaka", latitude: 29.9747, longitude: 40.2082 },
+        { title: "Al Majma'ah", latitude: 25.8872, longitude: 46.6824 },
+        { title: "Al-Mubarraz", latitude: 25.4304, longitude: 49.5811 },
+        { title: "Al-Dawadmi", latitude: 23.4644, longitude: 44.4133 },
+        { title: "Jouf", latitude: 29.8241, longitude: 40.1282 },
+        { title: "Shahba", latitude: 25.5566, longitude: 41.2644 },
+        { title: "Dhuhrat Laban", latitude: 24.7550, longitude: 46.6065 },
+        { title: "Al Faysaliyah", latitude: 26.1996, longitude: 50.0149 },
+        { title: "Sidhom", latitude: 26.4363, longitude: 49.7221 },
+        { title: "Haradh", latitude: 22.3071, longitude: 48.4125 },
+        { title: "Al Mikhwah", latitude: 19.5587, longitude: 42.0469 },
+        { title: "Al Khobar", latitude: 26.2187, longitude: 50.2000 },
+        { title: "Abu Hadriah", latitude: 27.0856, longitude: 49.4419 },
+        { title: "Al Qatif", latitude: 26.7249, longitude: 50.0044 },
+        { title: "Khamis Mushait", latitude: 18.3106, longitude: 42.7197 },
+        { title: "Al-Rass", latitude: 25.7302, longitude: 43.5107 },
+        { title: "Al Aflaj", latitude: 24.2845, longitude: 47.1672 },
+        { title: "Al Wajh", latitude: 25.0222, longitude: 37.2200 },
+        { title: "Yanbu", latitude: 24.0897, longitude: 38.0685 },
+        { title: "Al-Majma'a", latitude: 25.9200, longitude: 46.7254 },
+        { title: "Qurayyat", latitude: 30.0060, longitude: 40.5717 },
+        { title: "Rafha", latitude: 29.4202, longitude: 43.5075 },
+        { title: "Al Baha", latitude: 20.0157, longitude: 41.4678 },
+        { title: "Al Ahsa", latitude: 25.2470, longitude: 49.5841 },
+        { title: "Al Qunfudhah", latitude: 19.2001, longitude: 41.6715 },
+        { title: "Hofuf", latitude: 25.3525, longitude: 49.5764 },
+        { title: "Al Kharj", latitude: 24.1528, longitude: 47.3319 },
+        { title: "Al Lith", latitude: 19.6175, longitude: 40.5825 },
+        { title: "Al Samhan", latitude: 18.3619, longitude: 44.1636 },
+        { title: "Al Zulfi", latitude: 26.0971, longitude: 45.3754 },
+        { title: "Hafar Al-Batin", latitude: 27.3779, longitude: 46.0717 },
+        { title: "Abu Arish", latitude: 17.0569, longitude: 42.5247 },
+        { title: "Al Ula", latitude: 26.6561, longitude: 37.9394 },
+        { title: "Duba", latitude: 25.0110, longitude: 35.7104 }
+      ];
+  
+      pointSeries.data.setAll(
+        cities.map((city) => ({
+          geometry: { type: "Point", coordinates: [city.longitude, city.latitude] },
+          title: city.title,
+        }))
+      );
+  
+      chart.chartContainer.get("background")?.events.on("click", function () {
+        chart.goHome();
+      });
+      let zoomControl = chart.set("zoomControl", am5map.ZoomControl.new(this.root, {}));
+      zoomControl.homeButton.set("visible", false);
+      chart.set("zoomLevel", 1);
+      zoomControl.setAll({
+        layout: this.root.horizontalLayout, // Align the icons in a row
+        x: am5.p50, // Center horizontally
+        y: am5.percent(95), // Position near the bottom
+        centerX: am5.p50, // Adjust centering horizontally
+        centerY: am5.p50, // Adjust centering vertically
+      });
+      zoomControl.children.each((button) => {
+        button.setAll({
+          marginLeft: 4, // Add margin for spacing between buttons
+          marginRight: 4,
+        });
+      });
+      zoomControl.homeButton.setAll({
+        background: am5.Rectangle.new(this.root, {
+          fill: am5.color(0x28a745), // Positive green
+          fillOpacity: 0,
+        })})
+      zoomControl.homeButton.events.on("click", function () {
+        chart.goHome();
+      });
+  
+      // Center the map on Saudi Arabia
+      //chart.set("zoomLevel", 3);
+  
+      // Animate chart appearance
+      chart.appear(1000, 100);
+    });
+  }
+
+  ngOnDestroy() {
+    // Clean up the chart when the component is destroyed
+    this.browserOnly(() => {
+      if (this.root) {
+        this.root.dispose();
+      }
+    });
+  }
+}

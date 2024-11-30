@@ -1,0 +1,51 @@
+.inner{
+    width: 100%;
+    color: white;
+  max-width: 100%; /* Adjust the max width based on your needs */
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px; 
+  padding-right: 25px;
+  box-sizing: border-box; /* Ensure padding doesn't affect the width */
+
+}
+.main-map-container {
+    //height: 100vh;
+    padding: 21px 0;
+    font-size: 26px;
+    color: white;
+    background: 
+    linear-gradient(0deg, rgba(55, 34, 55, 0.5) 0%, rgb(59 0 59 / 50%) 100%), radial-gradient(44.45% 49.95% at 50% 50%, rgb(0 0 0 / 50%) 0%, rgba(0, 0, 0, 0) 100%), url('/assets/images/background.png');
+    background-size: cover;
+background-position:center;
+background-repeat: no-repeat;
+backdrop-filter: blur(10px); /* Apply blur effect to the background */
+-webkit-backdrop-filter: blur(10px); /* For Safari compatibility */
+    .city-card {
+        .date{
+            background-color: #A154A1;
+            border-radius: 5px;
+        }
+        border-radius: 20px;
+        background: rgba(85, 170, 92, 0.75);
+        .text-content{
+            // p{
+            //     font-size: 50px;
+            // }
+        }
+    }
+        .card-activity {
+            border-radius: 20px;
+        background: rgba(85, 170, 92, 0.75);
+    }
+    .icon-container {
+        border-radius: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #A154A1;
+        width: 46px;
+        height: 46px;
+    }
+    
+}
