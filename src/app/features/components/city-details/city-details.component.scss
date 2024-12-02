@@ -29,11 +29,6 @@
         }
         border-radius: 20px;
         background: rgba(85, 170, 92, 0.75);
-        .text-content{
-            // p{
-            //     font-size: 50px;
-            // }
-        }
         .icon-container {
             border-radius: 5px;
             display: flex;
@@ -95,7 +90,7 @@
             border-radius: 20px;
             background: rgba(85, 170, 92, 0.75);
             width: 25rem;
-            height: 23rem;
+            height: 21rem;
             position: absolute;
             inset: 0;
             z-index: 15;
@@ -198,11 +193,11 @@
                 border-radius: 20px;
                 background: rgba(85, 170, 92, 0.75);
                 width: 25rem;
-                height: 23rem;
+                height: 21rem;
                 position: absolute;
                 inset: 0;
-                z-index: 15;
-                top: 33%;
+                z-index: 6;
+                top: 45%;
                 margin: 20px;
                 backdrop-filter: blur(5px);
                 transform: translateX(-100%);
