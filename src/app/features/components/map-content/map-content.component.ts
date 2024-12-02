@@ -50,7 +50,8 @@ export class MapContentComponent implements AfterViewInit{
     let data: any = {
       id: this.selectedCityId,
       lat: this.selectedCityLat,
-      long: this.selectedCityLong
+      long: this.selectedCityLong,
+      name:event?.target?.getAttribute('name')
     }
     this.emitCityAreaData.next({
       selectedRegionInfo: data

@@ -1,5 +1,5 @@
 import { GeoJSON } from 'geojson';
-import { AfterViewInit, Component, Inject, NgZone, PLATFORM_ID } from '@angular/core';
+import { AfterViewInit, Component, Inject, NgZone, OnInit, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 // amCharts imports
@@ -7,7 +7,7 @@ import * as am5 from "@amcharts/amcharts5";
 import * as am5map from "@amcharts/amcharts5/map";
 import am5geodata_saudiArabia from "@amcharts/amcharts5-geodata/saudiArabiaLow";
 import { MapPointData } from '../../../core/interfaces/map-point-data';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-city-details',
@@ -16,11 +16,27 @@ import { Router } from '@angular/router';
   templateUrl: './city-details.component.html',
   styleUrls: ['./city-details.component.scss']
 })
-export class CityDetailsComponent implements AfterViewInit {
+export class CityDetailsComponent implements AfterViewInit , OnInit{
   constructor(
-    private router:Router,
+    private route: ActivatedRoute,
     @Inject(PLATFORM_ID) private platformId: Object, private zone: NgZone
   ) { }
+  cityId:string | number | null = null;
+  saudiArabiaCitiesName = [
+    { id: "2", name: "Makkah", data_lng: "40.2542", data_lat: "21.4348" },
+    { id: "7", name: "Jizan", data_lng: "42.726", data_lat: "17.3028" },
+    { id: "11", name: "Abha", data_lng: "42.9503", data_lat: "19.3484" },
+    { id: "5", name: "Al Bahah", data_lng: "41.4165", data_lat: "20.1605" },
+    { id: "4", name: "Sakakah", data_lng: "38.3651", data_lat: "29.5589" },
+    { id: "8", name: "Arar", data_lng: "43.3124", data_lat: "29.227" },
+    { id: "10", name: "Tabuk", data_lng: "36.8014", data_lat: "27.9146" },
+    { id: "9", name: "Hail", data_lng: "41.7076", data_lat: "27.2652" },
+    { id: "12", name: "Al Quassim", data_lng: "43.2716", data_lat: "25.9478" },
+    { id: "3", name: "Al Madinah", data_lng: "39.4378", data_lat: "24.9279" },
+    { id: "13", name: "Eastern Province", data_lng: "50.1714", data_lat: "22.9875" },
+    { id: "1", name: "Riyadh", data_lng: "45.1404", data_lat: "23.3432" },
+    { id: "6", name: "Najran", data_lng: "45.6917", data_lat: "18.2931" }
+];
   sliderImgs = [
     { img: '/assets/images/city_details/slider_img/slider_1.svg', title: 'slider 1' },
     { img: '/assets/images/city_details/slider_img/slider_2.svg', title: 'slider 2' },
@@ -31,8 +47,13 @@ export class CityDetailsComponent implements AfterViewInit {
   items = [
     { title: 'Drone Shows', count: '01' , id:1 },
     { title: 'Social Media', count: '02',id:2 },
-    { title: 'Physical Activation', count: '01',id:3 },
-    { title: 'Celebrate your shirt', count: '02',id:4 }
+    { title: 'City Branding - Flags', count: '02',id:3 },
+    { title: 'Celebrate your shirt', count: '01',id:4 },
+    { title: 'Physical Activation', count: '01',id:5 },
+    { title: 'Digital Activations', count: '01',id:6 },
+    { title: 'Promotions and Giveaways', count: '01',id:7 },
+    { title: 'Tourism and Hospitality', count: '01',id:8 },
+    { title: 'Cultural Activations', count: '01',id:9 },
   ];
   itemsUsers: any = [
     { 
@@ -53,26 +74,65 @@ export class CityDetailsComponent implements AfterViewInit {
     },
     { 
       images: [
-        '/assets/images/city_details/user_sliders/user_2.svg',
-        '/assets/images/city_details/user_sliders/user_4.svg'
+        '/assets/images/city_details/user_sliders/user_5.svg',
+        '/assets/images/city_details/user_sliders/user_6.svg'
       ], 
-      title: 'Physical Activation' ,
+      title: 'City Branding - Flags' ,
       itemId: 3,
       sector: 'High'
     },
     { 
       images: [
-        '/assets/images/city_details/user_sliders/user_4.svg',
-        '/assets/images/city_details/user_sliders/user_2.svg',
+        '/assets/images/city_details/user_sliders/user_7.svg',
       ], 
       title: 'Celebrate your shirt',
       itemId: 4,
       sector: 'Ulta-High'
-    }
+    },
+    { 
+      images: [
+        '/assets/images/city_details/user_sliders/user_8.svg',
+      ], 
+      title: 'Physical Activation',
+      itemId: 5,
+      sector: 'High'
+    },
+    { 
+      images: [
+        '/assets/images/city_details/user_sliders/user_9.svg',
+      ], 
+      title: 'Digital Activations',
+      itemId: 6,
+      sector: 'High'
+    },
+    { 
+      images: [
+        '/assets/images/city_details/user_sliders/user_10.svg',
+      ], 
+      title: 'Promotions and Giveaways',
+      itemId: 7,
+      sector: 'High'
+    },
+    { 
+      images: [
+        '/assets/images/city_details/user_sliders/user_11.svg',
+      ], 
+      title: 'Tourism and Hospitality',
+      itemId: 8,
+      sector: 'High'
+    },
+    { 
+      images: [
+        '/assets/images/city_details/user_sliders/user_12.svg',
+      ], 
+      title: 'Cultural Activations',
+      itemId: 9,
+      sector: 'High'
+    },
   ];
   userId: number | string | null = null;
   selectedUserData: any = null;
-  
+  selectedCity:any;
   getUserData(id: number | string | null) {
     this.userId = id;
     this.selectedUserData = this.itemsUsers.find((item: { itemId: string | number | null; }) => item.itemId === this.userId);
@@ -86,7 +146,14 @@ export class CityDetailsComponent implements AfterViewInit {
       this.zone.runOutsideAngular(() => f());
     }
   }
-
+  ngOnInit(): void {
+    this.route.paramMap.subscribe(params => {
+      this.cityId = params.get('id');
+    });
+    if(this.cityId){
+      this.selectedCity = this.saudiArabiaCitiesName.find(city => city.id === this.cityId);
+    }
+  }
   ngAfterViewInit() {
     this.browserOnly(() => {
       this.root = am5.Root.new("mapDiv");

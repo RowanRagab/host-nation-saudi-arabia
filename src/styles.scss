@@ -5,3 +5,34 @@
     font-weight: 400;
     padding: 0;
 }
+.learn-more{
+        .learn-more-btn {
+            text-decoration: none;
+            border: 0;
+            color: #2E3569;
+            background-color: transparent;
+            font-size: 36px;
+            font-style: normal;
+            font-weight: 700;
+            line-height: normal;
+            text-transform: uppercase;
+        }
+        .default-path {
+            opacity: 1; /* Fully visible initially */
+            transition: opacity 0.3s ease-in-out; /* Smooth transition for opacity */
+          }
+        
+          .hover-path {
+            opacity: 0; /* Hidden initially */
+            transition: opacity 0.3s ease-in-out; /* Smooth transition for opacity */
+          }
+        
+          /* On hover */
+          svg:hover .default-path {
+            opacity: 0; /* Hide the default path */
+          }
+        
+          svg:hover .hover-path {
+            opacity: 1; /* Show the hover path */
+          }
+    }

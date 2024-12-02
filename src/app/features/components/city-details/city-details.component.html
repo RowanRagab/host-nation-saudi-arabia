@@ -6,10 +6,10 @@
                     <div id="mapDiv" style="width: 100%; font-size: 16px !important;"></div>
                 </div>
             </div>
-            <div class="col-md-3 mb-4">
+            <div class="col-md-3 mb-4" style="margin-top: 60px;">
                 <div class="city-card ">
                   <div class="inner py-1 fw-bold text-center d-flex justify-content-center align-items-center">
-                    Al-Ulah
+                    {{selectedCity?.name}}
                   </div>
                   <div class="inner">
                     <hr style="color: rgb(0, 255, 0); margin-top: 0;">
@@ -17,13 +17,13 @@
                     <div>
                         <div class="slider-container inner">
 
-                            <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                            <div>
                                 <div class="carousel-inner">
-                                  <div class="carousel-item" [class.active]="i === 0" *ngFor="let item of sliderImgs; let i = index">
-                                    <img [src]="item?.img" class="d-block rounded-3 w-100" [alt]="item.title">
+                                  <div class="mb-4">
+                                    <img src="/assets/images/city_details/slider_img/slider_1.svg" class="d-block rounded-3 w-100" alt="">
                                   </div>
                                 </div>
-                                <div class="btn-container">
+                                <!-- <div class="btn-container">
                                     <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
                                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                         <span class="visually-hidden">Previous</span>
@@ -32,13 +32,13 @@
                                         <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                         <span class="visually-hidden">Next</span>
                                       </button>
-                                </div>
+                                </div> -->
                               </div>
                             </div>
 
                             <div class="list inner">
                                 <p *ngFor="let item of items">
-                                    <span (click)="getUserData(item.id)" [ngClass]="{'active': selectedUserData}">
+                                     <span (click)="getUserData(item.id)">  <!--[ngClass]="{'active-span': selectedUserData}" -->
                                         <span>{{ item.title }}</span>
                                         <span>{{ item.count }}</span>
                                     </span>

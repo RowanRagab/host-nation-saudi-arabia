@@ -1,0 +1,23 @@
+.second-home{
+    background: url('/assets/images/second_home_bg.jpg');
+    background-position: center;
+    background-size: cover;
+    height: 120vh;
+    text-transform: uppercase;
+    color: white ;
+
+    h1 {
+        font-weight: 800;
+        font-size: 82px;
+        line-height: 90px;
+        color: white !important;
+    }
+       img {
+        width: 100%;
+        height: 100vh; /* Set the height to half the viewport height */
+        object-fit: fill; /* Ensures the image scales correctly */
+    }
+    .learn-more-btn{
+        color: white !important;
+    }
+}
