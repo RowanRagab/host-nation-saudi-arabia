@@ -40,30 +40,34 @@ export class CityDetailsComponent implements AfterViewInit {
         '/assets/images/city_details/user_sliders/user_1.svg',
       ], 
       title: 'Drone Shows', 
-      itemId: 1 
+      itemId: 1 ,
+      sector: 'High'
     },
     { 
       images: [
-        '/assets/images/city_details/slider_img/slider_1.svg',
+        '/assets/images/city_details/user_sliders/user_4.svg',
       ], 
       title: 'Social Media', 
-      itemId: 2 
+      itemId: 2 ,
+      sector: 'High'
     },
     { 
       images: [
         '/assets/images/city_details/user_sliders/user_2.svg',
-        '/assets/images/city_details/user_sliders/user_3.svg'
+        '/assets/images/city_details/user_sliders/user_4.svg'
       ], 
       title: 'Physical Activation' ,
-      itemId: 3 
+      itemId: 3,
+      sector: 'High'
     },
     { 
       images: [
-        '/assets/images/city_details/user_sliders/user_3.svg',
+        '/assets/images/city_details/user_sliders/user_4.svg',
         '/assets/images/city_details/user_sliders/user_2.svg',
       ], 
       title: 'Celebrate your shirt',
-      itemId: 4 
+      itemId: 4,
+      sector: 'Ulta-High'
     }
   ];
   userId: number | string | null = null;

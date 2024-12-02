@@ -1,12 +1,12 @@
 <div class="details-container position-relative" style="z-index: 5;">
     <div class="inner">
-        <div class="row d-flex justify-content-center align-items-center gap-0">
+        <div class="row d-flex justify-content-center align-items-end gap-0">
             <div class="col-md-9">
                 <div class="">
                     <div id="mapDiv" style="width: 100%; font-size: 16px !important;"></div>
                 </div>
             </div>
-            <div class="col-md-3 pt-4">
+            <div class="col-md-3 mb-4">
                 <div class="city-card ">
                   <div class="inner py-1 fw-bold text-center d-flex justify-content-center align-items-center">
                     Al-Ulah
@@ -53,7 +53,7 @@
                 </div>
             </div>
         </div>
-        <div class="absolute-card" [class.transition-card]="selectedUserData">
+        <div class="absolute-card mb-4" [class.transition-card]="selectedUserData">
             <div class="inner fw-bold text-center py-1 d-flex justify-content-center align-items-center">
               {{ selectedUserData?.title }}
             </div>
@@ -82,7 +82,7 @@
                           <strong>Stakeholder:</strong> GEA
                         </div>
                         <div class="col-6">
-                          <strong>Sector:</strong> <br> GEA
+                          <strong>Sector:</strong> <br> {{selectedUserData?.sector}}
                         </div>
                       </div>
                     </div>
