@@ -1,6 +1,6 @@
-<div class="details-container position-relative" style="z-index: 5;">
+<div class="details-container" style="z-index: 5;">
     <div class="inner">
-        <div class="row d-flex justify-content-center align-items-end gap-0">
+        <div class="row d-flex justify-content-center align-items-center gap-0">
             <div class="col-md-9">
                 <div class="">
                     <div id="mapDiv" style="width: 100%; font-size: 16px !important;"></div>
@@ -19,11 +19,11 @@
 
                             <div>
                                 <div class="carousel-inner">
-                                  <div class="mb-4">
+                                  <div>
                                     <img src="/assets/images/city_details/slider_img/slider_1.svg" class="d-block rounded-3 w-100" alt="">
                                   </div>
                                 </div>
-                                <!-- <div class="btn-container">
+                                <div class="btn-container">
                                     <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
                                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                         <span class="visually-hidden">Previous</span>
@@ -32,14 +32,14 @@
                                         <span class="carousel-control-next-icon" aria-hidden="true"></span>
                                         <span class="visually-hidden">Next</span>
                                       </button>
-                                </div> -->
+                                </div>
                               </div>
                             </div>
 
                             <div class="list inner">
-                                <p *ngFor="let item of items">
+                                <p *ngFor="let item of activity_typs">
                                      <span (click)="getUserData(item.id)">  <!--[ngClass]="{'active-span': selectedUserData}" -->
-                                        <span>{{ item.title }}</span>
+                                        <span>{{ item.cf_859 }}</span>
                                         <span>{{ item.count }}</span>
                                     </span>
                                 </p>
@@ -53,9 +53,9 @@
                 </div>
             </div>
         </div>
-        <div class="absolute-card mb-4" [class.transition-card]="selectedUserData">
+        <div class="absolute-card mb-4 position-fixed" [class.transition-card]="selectedUserData">
             <div class="inner fw-bold text-center py-1 d-flex justify-content-center align-items-center">
-              {{ selectedUserData?.title }}
+              Public Viewing
             </div>
             <div class="inner">
               <hr style="color: rgb(0, 255, 0); margin-top: 0;">
@@ -63,12 +63,12 @@
             <div class="user-card-container">
               <div id="userCardContainer" class="carousel slide inner" data-bs-ride="carousel">
                 <div class="carousel-inner">
-                  <div class="carousel-item position-relative rounded-4" [class.active]="i === 0" *ngFor="let item of selectedUserData?.images; let i = index">
-                    <img [src]="item" class="rounded-3 w-100">
+                  <div class="carousel-item position-relative rounded-4">
+                    <img src="/assets/images/city_details/user_sliders/user_11.svg" class="rounded-3 w-100">
                     <div
                       class="rounded-3 layout px-4 w-100 position-absolute fs-6 d-flex flex-column justify-content-center align-items-start"
                       style="inset: 0; background: rgba(0, 0, 0, 0.4); color: white; z-index: 10;">
-                      <h4>Al-Ula - {{ selectedUserData?.title }}</h4>
+                      <h4>{{selectedCity?.name}} </h4>
                       <p>Activate the ‘celebrate in your football...</p>
                       <div class="row w-75">
                         <hr>
@@ -82,13 +82,13 @@
                           <strong>Stakeholder:</strong> GEA
                         </div>
                         <div class="col-6">
-                          <strong>Sector:</strong> <br> {{selectedUserData?.sector}}
+                          <strong>Sector:</strong> <br> High
                         </div>
                       </div>
                     </div>
                   </div>
                 </div>
-                <div class="btn-container" *ngIf="selectedUserData?.images?.length > 1">
+                <!-- <div class="btn-container" *ngIf="selectedUserData?.images?.length > 1">
                   <button class="carousel-control-prev" type="button" data-bs-target="#userCardContainer" data-bs-slide="prev">
                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Previous</span>
@@ -97,7 +97,7 @@
                     <span class="carousel-control-next-icon" aria-hidden="true"></span>
                     <span class="visually-hidden">Next</span>
                   </button>
-                </div>
+                </div> -->
               </div>
             </div>
         </div>

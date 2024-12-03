@@ -8,9 +8,9 @@
                 <div class="city-card inner">
                     <div class="text-center d-flex justify-content-center align-items-center">
                         <span class="date mt-4">
-                            <span class="mx-2">10</span>
-                        <strong class="mx-2">Dec</strong>
-                        <span class="mx-2">2024</span>
+                            <span class="mx-2">{{ currentDay }}</span>
+    <strong class="mx-2">{{ currentMonth }}</strong>
+    <span class="mx-2">{{ currentYear }}</span>
                         </span>
                     </div>
                     <div class="">
@@ -26,7 +26,7 @@
                                 </span> 
                                 Cities
                                 </span>
-                            <p class="d-flex justify-content-center align-items-center fs-1">0</p>
+                            <p class="d-flex justify-content-center align-items-center fs-1">{{activities?.no_cites}}</p>
                         </div>
                         <div class="text-content">
                             <span class="d-flex justify-content-start align-items-center">
@@ -49,7 +49,7 @@
                                 </span> 
                                 Activities
                                 </span>
-                            <p class="d-flex justify-content-center align-items-center fs-1">0</p>
+                            <p class="d-flex justify-content-center align-items-center fs-1">{{activities?.no_activaties}}</p>
                         </div>
                     </div>
                 </div>

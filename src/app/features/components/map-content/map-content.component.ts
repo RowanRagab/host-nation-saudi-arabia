@@ -6,13 +6,15 @@ import am5geodata_worldLow from "@amcharts/amcharts5-geodata/worldLow";
 import { MapPointData } from '../../../core/interfaces/map-point-data';
 import am5geodata_saudiArabia from "@amcharts/amcharts5-geodata/saudiArabiaLow"; // Import Saudi Arabia GeoJSON
 import { Router } from '@angular/router';
+import { MainService } from '../../services/main.service';
 
 @Component({
   selector: 'app-map-content',
   standalone: true,
   imports: [],
   templateUrl: './map-content.component.html',
-  styleUrl: './map-content.component.scss'
+  styleUrl: './map-content.component.scss',
+  providers:[MainService]
 })
 export class MapContentComponent implements AfterViewInit{
   currentLanguage: any;
