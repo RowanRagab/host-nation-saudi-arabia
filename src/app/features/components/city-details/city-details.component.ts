@@ -27,20 +27,83 @@ export class CityDetailsComponent implements  OnInit{
   ) { }
   cityId:string | number | null = null;
   saudiArabiaCitiesName = [
-    { id: "2", name: "Makkah", data_lng: "40.2542", data_lat: "21.4348" },
-    { id: "7", name: "Jizan", data_lng: "42.726", data_lat: "17.3028" },
-    { id: "11", name: "Abha", data_lng: "42.9503", data_lat: "19.3484" },
-    { id: "5", name: "Al Bahah", data_lng: "41.4165", data_lat: "20.1605" },
-    { id: "4", name: "Al Jawf", data_lng: "38.3651", data_lat: "29.5589" },
-    { id: "8", name: "Al Hudud ash Shamaliyah", data_lng: "43.3124", data_lat: "29.227" },
-    { id: "10", name: "Tabuk", data_lng: "36.8014", data_lat: "27.9146" },
-    { id: "9", name: "Ha'il", data_lng: "41.7076", data_lat: "27.2652" },
-    { id: "12", name: "Al Quassim", data_lng: "43.2716", data_lat: "25.9478" },
-    { id: "3", name: "Al Madinah", data_lng: "39.4378", data_lat: "24.9279" },
-    { id: "13", name: "Ash Sharqiyah", data_lng: "50.1714", data_lat: "22.9875" },
-    { id: "1", name: "Riyadh", data_lng: "45.1404", data_lat: "23.3432" },
-    { id: "6", name: "Najran", data_lng: "45.6917", data_lat: "18.2931" }
+    { id: "2", name: "Makkah", data_lng: "40.2542", data_lat: "21.4348" , img:[
+      '/assets/images/city_details/slider_img/Makkah.svg'
+    ]},
+    { id: "7", name: "Jizan", data_lng: "42.726", data_lat: "17.3028",img:[
+      '/assets/images/city_details/slider_img/Jizan.svg'
+    ] },
+    { id: "11", name: "Abha", data_lng: "42.9503", data_lat: "19.3484",
+      img:[
+        '/assets/images/city_details/slider_img/Abha1.svg',
+        '/assets/images/city_details/slider_img/Abha2.svg',
+        '/assets/images/city_details/slider_img/Abha3.svg',
+      ]
+     },
+    { id: "5", name: "Al Bahah", data_lng: "41.4165", data_lat: "20.1605"
+      ,img:[
+        '/assets/images/city_details/slider_img/Al Bahah.svg'
+      ]
+     },
+    { id: "4", name: "Al Jawf", data_lng: "38.3651", data_lat: "29.5589",
+      img:[
+        '/assets/images/city_details/slider_img/Al Jawf.svg'
+      ]
+     },
+    { id: "8", name: "Al Hudud ash Shamaliyah", data_lng: "43.3124", data_lat: "29.227",
+      img:[
+        '/assets/images/city_details/slider_img/Al Hudud ash Shamaliyah.svg'
+      ]
+     },
+    { id: "10", name: "Tabuk", data_lng: "36.8014", data_lat: "27.9146",
+      img:[
+        '/assets/images/city_details/slider_img/slider_1.svg'
+      ]
+     },
+    { id: "9", name: "Ha'il", data_lng: "41.7076", data_lat: "27.2652" ,
+      img:[
+        '/assets/images/city_details/slider_img/Hail.svg'
+      ]
+    },
+    { id: "12", name: "Al Quassim", data_lng: "43.2716", data_lat: "25.9478" ,
+      img:[
+        '/assets/images/city_details/slider_img/Al Quassim.svg'
+      ]
+    },
+    { id: "3", name: "Al Madinah", data_lng: "39.4378", data_lat: "24.9279",
+      img:[
+        '/assets/images/city_details/slider_img/Al Madinah.svg'
+      ]
+     },
+    { id: "13", name: "Ash Sharqiyah", data_lng: "50.1714", data_lat: "22.9875",
+      img:[
+        '/assets/images/city_details/slider_img/Ash Sharqiyah1.svg',
+        '/assets/images/city_details/slider_img/Ash Sharqiyah2.svg',
+        '/assets/images/city_details/slider_img/Ash Sharqiyah3.svg',
+      ]
+     },
+    { id: "1", name: "Riyadh", data_lng: "45.1404", data_lat: "23.3432",
+      img:[
+        '/assets/images/city_details/slider_img/Riyadh1.svg',
+        '/assets/images/city_details/slider_img/Riyadh2.svg',
+        '/assets/images/city_details/slider_img/Riyadh3.svg',
+      ]
+     },
+    { id: "6", name: "Najran", data_lng: "45.6917", data_lat: "18.2931" ,
+      img:[
+        '/assets/images/city_details/slider_img/Najran.svg'
+      ]
+    }
 ];
+getCityImg(selectedCityName: string) {
+  const selectedCity = this.saudiArabiaCitiesName.find(city => city.name === selectedCityName);
+  
+  if (selectedCity) {
+    return selectedCity.img;  // Return the images for the selected city
+  } else {
+    return ['/assets/images/city_details/slider_img/slider_1.svg']; // Default image if no city matches
+  }
+}
   sliderImgs = [
     { img: '/assets/images/city_details/slider_img/slider_1.svg', title: 'slider 1' },
     { img: '/assets/images/city_details/slider_img/slider_2.svg', title: 'slider 2' },
