@@ -47,7 +47,10 @@ export class CityDetailsComponent implements  OnInit{
     { img: '/assets/images/city_details/slider_img/slider_3.svg', title: 'slider 3' },
     { img: '/assets/images/city_details/slider_img/slider_4.svg', title: 'slider 4' },
   ];
-
+  selectedTitle:any;
+GetTitle(title:any){
+  this.selectedTitle = title
+}
   items = [
     { title: 'Drone Shows', count: '01' , id:1 },
     { title: 'Social Media', count: '02',id:2 },
