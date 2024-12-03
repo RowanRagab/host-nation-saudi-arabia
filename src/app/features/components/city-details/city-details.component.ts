@@ -47,6 +47,19 @@ export class CityDetailsComponent implements  OnInit{
     { img: '/assets/images/city_details/slider_img/slider_3.svg', title: 'slider 3' },
     { img: '/assets/images/city_details/slider_img/slider_4.svg', title: 'slider 4' },
   ];
+  Imgs = [
+    { img: '/assets/images/city_details/user_sliders/user_1.svg', title: 'slider 1' },
+    { img: '/assets/images/city_details/user_sliders/user_2.svg', title: 'slider 2' },
+    { img: '/assets/images/city_details/user_sliders/user_3.svg', title: 'slider 3' },
+    { img: '/assets/images/city_details/user_sliders/user_4.svg', title: 'slider 4' },
+    { img: '/assets/images/city_details/user_sliders/user_5.svg', title: 'slider 4' },
+    { img: '/assets/images/city_details/user_sliders/user_6.svg', title: 'slider 4' },
+    { img: '/assets/images/city_details/user_sliders/user_7.svg', title: 'slider 4' },
+    { img: '/assets/images/city_details/user_sliders/user_8.svg', title: 'slider 4' },
+    { img: '/assets/images/city_details/user_sliders/user_9.svg', title: 'slider 4' },
+    { img: '/assets/images/city_details/user_sliders/user_10.svg', title: 'slider 4' },
+    { img: '/assets/images/city_details/user_sliders/user_11.svg', title: 'slider 4' },
+  ];
   selectedTitle:any;
 GetTitle(title:any){
   this.selectedTitle = title
