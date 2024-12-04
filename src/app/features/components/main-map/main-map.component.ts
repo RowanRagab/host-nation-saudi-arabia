@@ -80,11 +80,12 @@ export class MainMapComponent implements  OnDestroy , OnInit {
       this.chartData = res.data.chart_data["x-axis"].map((country: any, index: number) => ({
         country,
         value: res.data.chart_data["y-axis"][index],
-      }));
-      console.log(this.chartData);
+      })).reverse();
       this.initializeChart();
     });
   }
+
+
   initializeChart() {
     this.browserOnly(() => {
       let root = am5.Root.new("chartcard");
@@ -94,71 +95,98 @@ export class MainMapComponent implements  OnDestroy , OnInit {
 
       myTheme.rule("Label").setAll({
         fill: am5.color("#fff"),
-        fontSize: "10px",
+        fontSize: "12px",
       });
 
-      // Set themes
       root.setThemes([
         am5themes_Animated.new(root),
-        myTheme, // Add the custom theme
+        myTheme,
       ]);
+
+      // Create the chart container
       let chart = root.container.children.push(am5xy.XYChart.new(root, {
         panX: true,
         panY: true,
-        wheelX: "panX",
-        wheelY: "zoomX",
-        pinchZoomX: true,
-        paddingLeft: 0,
-        paddingRight: 1,
+        wheelX: "panY",
+        wheelY: "zoomY",
+        pinchZoomY: true,
       }));
 
       let cursor = chart.set("cursor", am5xy.XYCursor.new(root, {}));
-      cursor.lineY.set("visible", false);
+      cursor.lineX.set("visible", false);
 
-      let xRenderer = am5xy.AxisRendererX.new(root, { minGridDistance: 30 });
-      xRenderer.labels.template.setAll({
-        rotation: -60,
-        centerY: am5.p0,
+      // Create a category axis on the Y-axis for horizontal bars
+      let yRenderer = am5xy.AxisRendererY.new(root, { minGridDistance: 10 });
+      yRenderer.labels.template.setAll({
+        rotation: 0,
+        centerY: am5.p50,
         centerX: am5.p0,
-        paddingRight: 15,
+        paddingRight: 10,
       });
 
-      let xAxis = chart.xAxes.push(am5xy.CategoryAxis.new(root, {
+      let yAxis = chart.yAxes.push(am5xy.CategoryAxis.new(root, {
         maxDeviation: 0.3,
         categoryField: "country",
-        renderer: xRenderer,
+        renderer: yRenderer,
         tooltip: am5.Tooltip.new(root, {}),
       }));
 
-      let yAxis = chart.yAxes.push(am5xy.ValueAxis.new(root, {
+      // Create a value axis on the X-axis for horizontal bars
+      let xAxis = chart.xAxes.push(am5xy.ValueAxis.new(root, {
         maxDeviation: 0.3,
-        renderer: am5xy.AxisRendererY.new(root, { strokeOpacity: 0.1 }),
+        renderer: am5xy.AxisRendererX.new(root, { strokeOpacity: 0.1 }),
       }));
 
+      // Create the series
       let series = chart.series.push(am5xy.ColumnSeries.new(root, {
         name: "Series 1",
         xAxis: xAxis,
         yAxis: yAxis,
-        valueYField: "value",
-        categoryXField: "country",
-        tooltip: am5.Tooltip.new(root, { labelText: "{valueY}" }),
+        valueXField: "value", // Switch to valueXField
+        categoryYField: "country", // Switch to categoryYField
+        tooltip: am5.Tooltip.new(root, { labelText: "{valueX}" }),
       }));
 
-      series.columns.template.setAll({ cornerRadiusTL: 5, cornerRadiusTR: 5, strokeOpacity: 0 });
+      series.columns.template.setAll({
+        cornerRadiusBL: 5,
+        cornerRadiusBR: 5,
+        strokeOpacity: 0,
+      });
+
+      // Alternate colors for the bars
       series.columns.template.adapters.add("fill", (fill, target) => {
         const columnIndex = series.columns.indexOf(target);
         return columnIndex % 2 === 0 ? am5.color("#2e3569") : am5.color("#a154a1");
       });
 
-      xAxis.data.setAll(this.chartData);
+      // Set data for the chart
+      yAxis.data.setAll(this.chartData);
       series.data.setAll(this.chartData);
 
-      series.appear(1000);
-      chart.appear(1000, 100);
+      series.bullets.push(() => {
+        return am5.Bullet.new(root, {
+          locationX: 1,
+          field:'open',
+          sprite: am5.Label.new(root, {
+            text: "{valueX}",
+            centerX: am5.p50,
+            centerY: am5.p50,
+            populateText: true,
+            fontSize: "10px",
+            fill: am5.color("#ffffff"),
+            paddingLeft: 35,
+          }),
+        });
+      });
 
-      this.root = root; // Save root reference
+      // Animate the chart
+      series.appear(500);
+      chart.appear(500, 50);
+
+      this.root = root;
     });
   }
+
   ngOnDestroy() {
     // Clean up chart when the component is removed
     this.browserOnly(() => {
