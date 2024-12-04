@@ -1,34 +1,35 @@
-<div class="home-container" style="max-width: 100%;margin-left: 0;margin-right: 0;">
-  <div class="row pt-5">
-    <div class="col-4"></div>
-    <div class="col-4 pt-5">
-      <div id="globeViz"></div>
+<div class="home-container row" style="max-width: 100%;
+margin-left: 0;
+margin-right: 0;">
+    <div class="col-4">
+        <div class="logo">
+            <img src="/assets/images/logo_colored.svg" alt="logo_colored" style="width: 310px; height: 210px;">
+        </div>
+        <div class="row" style="height: 90vh; margin-inline-start:30px; margin-inline-end:30px;">
+            <div class="d-flex flex-column justify-content-around">
+                <div class="title">
+                    <h1>growing. <br> together.</h1>
+                </div>
+                <div class="learn-more">
+                    <button class="learn-more-btn" [routerLink]="['/main-map']">
+                        Learn more
+                        <svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 101 101"
+                            fill="none">
+                            <path
+                                d="M100.68 50.34C100.68 78.14 78.14 100.68 50.34 100.68C22.54 100.68 0 78.14 0 50.34C0 22.54 22.54 0 50.34 0C78.14 0 100.68 22.54 100.68 50.34Z"
+                                fill="#A154A1" />
+                            <path d="M43.72 39.54L53.09 48.91M43.73 58.28L53.1 48.91H37" stroke="white" stroke-width="4"
+                                stroke-linecap="round" stroke-linejoin="round" class="default-path" />
+                            <path d="M54.72 39.54L64.09 48.91M54.73 58.28L64.1 48.91H38" stroke="white" stroke-width="4"
+                                stroke-linecap="round" stroke-linejoin="round" class="hover-path" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="col-4"></div>
-    <div class="col-12" style="margin-bottom: 80px"></div>
-  </div>
-  <div class="w-100 mx-auto d-flex justify-content-between" style="padding-bottom:50px;height: 150px">
-    @for (item of countries; track item) {
-      <div class="flag" (click)="onCountryClick(item)">
-        <img
-          [src]="getCountryFlag(item.properties.ADMIN)"
-          alt="{{ item.properties.ADMIN }} flag"
-          class="flag-image mx-2"
-        />
-        <span class="text-white mx-2" style="font-size: smaller;">
-    {{ (item.properties.ADMIN == "United States of America") ? "America": item.properties.ADMIN}}
-  </span>
-        <!-- <img
-          src="assets/worldcup.png"
-          alt="hover flag"
-          class="hover-flag-image"
-        /> -->
-      </div>
-
-    }
-  </div>
-
+    <div class="col-8">
+        <img class="home-bg position-fixed" src="/assets/images/home_bg.svg" alt="Home">
+    </div>
 </div>
-<!--<div class="logo">-->
-<!--  <img src="/assets/images/logo_colored.svg" alt="logo_colored" style="width: 310px; height: 210px;">-->
-<!--</div>-->
+

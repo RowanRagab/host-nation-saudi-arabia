@@ -210,4 +210,8 @@ console.log(this.countries);
         return 'assets/images/flags/default.png'; // A default flag image for other countries
     }
   }
+  trackByCountry(index: number, item: any): string {
+    return item.properties.ADMIN;
+  }
+  
 }

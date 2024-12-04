@@ -12,85 +12,17 @@
 
 .home-container {
   text-transform: uppercase;
-  //color: #2E3569 !important;
-  color: white;
-  background: linear-gradient(0deg, rgba(55, 34, 55, 0.5) 0%, rgb(102 0 102 / 0%) 100%), radial-gradient(44.45% 49.95% at 50% 50%, rgb(0 0 0 / 0%) 0%, rgba(0, 0, 0, 0) 100%), url('/assets/images/background.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  backdrop-filter: blur(10px); /* Apply blur effect to the background */
-  -webkit-backdrop-filter: blur(10px); /* For Safari compatibility */
-  //background: white;
-  position: relative;
-  //height: 100vh;
-  overflow: hidden;
-
-  .learn-more {
-    height: 10rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
-    align-items: start;
-
-    .learn-more-btn {
-      transition: all 0.3s ease-in-out;
-      margin-inline: 2rem;
-      margin-block: 2rem;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    &:hover {
-      .learn-more-btn {
-        color: white;
-      }
-    }
-  }
-
+  color: #2E3569 !important;
 
   h1 {
-    font-weight: 800;
-    font-size: 82px;
-    line-height: 90px;
-    color: #2E3569 !important;
+      font-weight: 800;
+      font-size: 82px;
+      line-height: 90px;
+      color: #2E3569 !important;
   }
-
-}
-
-.flag {
-  margin-inline: 1rem;
-  cursor: pointer;
-  text-align: center;
-  width: 10rem;
-
-  img {
-    width: 100%;
-    // height: 100%;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
+     img {
+      width: 100%;
+      height: 100vh; /* Set the height to half the viewport height */
+      object-fit: fill; /* Ensures the image scales correctly */
   }
-}
-
-.flag {
-  position: relative; /* Ensure the image is positioned relative to this div */
-}
-
-.hover-flag-image {
-  position: absolute;
-  top: -115%;
-  left: 58%;
-  transform: translateX(-50%);
-  opacity: 0;
-  width: 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  transition: all 0.3s ease-in-out;
-}
-
-.flag:hover .hover-flag-image {
-  opacity: 1;
 }
