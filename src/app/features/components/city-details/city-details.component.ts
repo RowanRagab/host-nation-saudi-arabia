@@ -264,7 +264,6 @@ export class CityDetailsComponent implements OnInit {
   GetTitle(item: any) {
     this.selectedTitle = item?.cf_859;
     this.selectedItem = item;
-    console.log(this.selectedItem)
     // Create selectedItemTo with a bigger array
     const maxLength = Math.max(
       item?.description?.length || 0,
@@ -286,7 +285,6 @@ export class CityDetailsComponent implements OnInit {
         locations: item?.locations && item.locations[i] ? item.locations[i] : 'N/A',
       });
     }
-    console.log(this.selectedTitle);
     this.sourceImage = ''
     if (this.isTitleInArray(this.selectedTitle, ['Branding', 'City Branding - Flags', 'image3'])) {
       this.sourceImage = '/assets/images/tags/branding.png';
@@ -420,19 +418,27 @@ export class CityDetailsComponent implements OnInit {
   }
 
   replaceCitiesWithActiveLocations() {
-    console.log(this.selectedItemToView)
-    const [latitude, longitude] = this.selectedItemToView.locations.split(",").map((coord: any) => parseFloat(coord.trim()));
-
-    const location = {
+    const [selectedLatitude, selectedLongitude] = this.selectedItemToView.locations.split(",").map((coord: any) => parseFloat(coord.trim()));
+    const highlightedLocation = {
       title: this.selectedItemToView.name + ' - ' + this.selectedItemToView.stakeholder,
-      latitude,
-      longitude
+      latitude: selectedLatitude,
+      longitude: selectedLongitude,
+      color: am5.color(0xff0000),
+      isHighlighted: true,
     };
 
-    this.renderMap([location]);
+    // Filter out the already displayed location from the list of all locations
+    const allLocations = this.selectedItem.locations.map((locationStr: string) => {
+      const [latitude, longitude] = locationStr.split(",").map((coord: any) => parseFloat(coord.trim()));
+      return { latitude, longitude };
+    }).filter((location: any) => location.latitude !== selectedLatitude || location.longitude !== selectedLongitude);
+
+    this.renderMap([...allLocations,highlightedLocation], highlightedLocation);
+    console.log([...allLocations,highlightedLocation]);
   }
 
-  renderMap(cities: Array<{ title: string; latitude: number; longitude: number }>) {
+
+  renderMap(cities: Array<{ title: string; latitude: number; longitude: number }>, highlightedLocation: any) {
     this.browserOnly(() => {
       if (this.root) {
         this.root.dispose();
@@ -445,14 +451,16 @@ export class CityDetailsComponent implements OnInit {
           projection: am5map.geoMercator(),
         })
       );
+
       const backgroundSeries = chart.series.push(am5map.MapPolygonSeries.new(this.root, {}));
       backgroundSeries.mapPolygons.template.setAll({
         fill: am5.color(0xeeeeee),
         fillOpacity: 0,
         strokeOpacity: 0,
       });
+
       const polygonSeries = chart.series.push(
-        am5map.MapPolygonSeries.new(this.root, {geoJSON: am5geodata_saudiArabia})
+        am5map.MapPolygonSeries.new(this.root, { geoJSON: am5geodata_saudiArabia })
       );
       polygonSeries.mapPolygons.template.setAll({
         tooltipText: "{name}",
@@ -461,7 +469,9 @@ export class CityDetailsComponent implements OnInit {
         stroke: am5.color(0x30132d),
         strokeWidth: 0,
       });
+
       const pointSeries = chart.series.push(am5map.MapPointSeries.new(this.root, {}));
+
       pointSeries.bullets.push(() => {
         const container = am5.Container.new(this.root, {
           tooltipText: "{title}",
@@ -505,14 +515,17 @@ export class CityDetailsComponent implements OnInit {
           loops: Infinity,
         });
 
-        return am5.Bullet.new(this.root, {sprite: container});
+        return am5.Bullet.new(this.root, { sprite: container });
       });
 
-      // Add city markers (updated with new data)
+      // Add city markers and highlight the selected location
       cities.forEach(city => {
+        const isHighlighted = highlightedLocation && highlightedLocation.title === city.title;
+
         pointSeries.data.push({
-          geometry: {type: "Point", coordinates: [city.longitude, city.latitude]},
+          geometry: { type: "Point", coordinates: [city.longitude, city.latitude] },
           title: city.title,
+          fill: isHighlighted ? am5.color(0xFF0000) : am5.color(0x00ff00),
         });
       });
 
@@ -544,6 +557,9 @@ export class CityDetailsComponent implements OnInit {
       });
     });
   }
+
+
+
 
 
   // Run code only in the browser
@@ -591,7 +607,6 @@ export class CityDetailsComponent implements OnInit {
 
     this.selectedItemToView = this.selectedItemTo[this.selectedIndex];
     this.replaceCitiesWithActiveLocations();
-    console.log('Active Item:', this.selectedItemToView);
 
     // Re-enable buttons after 0.5 seconds
     setTimeout(() => {
@@ -604,6 +619,5 @@ export class CityDetailsComponent implements OnInit {
     this.selectedIndex = 0;
     this.selectedItemToView = this.selectedItemTo[this.selectedIndex];
     this.replaceCitiesWithActiveLocations()
-    console.log('Active Item:', this.selectedItemToView);
   }
 }
