@@ -97,10 +97,10 @@
     border-radius: 20px;
     background: rgba(85, 170, 92, 0.75);
     width: 25rem;
-    height: 21rem;
+    height: max-content !important;
     position: fixed;
     inset: 0;
-    top: 50%;
+    top: 40%;
     z-index: 15;
     //top: 33%;
     margin: 20px;
