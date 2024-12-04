@@ -297,3 +297,12 @@ ul li {
   font-weight: 500; // Assuming $font-weight-medium = 500
   margin-inline: 1rem;
 }
+
+.text-shadow {
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+img{
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}

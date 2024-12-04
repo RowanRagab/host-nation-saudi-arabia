@@ -26,7 +26,6 @@ export class CityDetailsComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object, private zone: NgZone
   ) {
     this._main.date$.subscribe((date: any) => {
-      console.log('Date changed:', date);
     });
   }
 
@@ -223,7 +222,6 @@ export class CityDetailsComponent implements OnInit {
   updateYear(newDate: string) {
     // Compare with the previous date
     if (newDate !== this.previousDate) {
-      console.log('Date changed:', newDate);
       this.previousDate = newDate;
       this.getDetails(this.previousDate);
     }
@@ -259,13 +257,57 @@ export class CityDetailsComponent implements OnInit {
     {img: '/assets/images/city_details/user_sliders/user_11.svg', title: 'slider 4'},
   ];
   selectedTitle: any;
+  selectedItem: any;
+  selectedItemTo: any
+  sourceImage!: string
 
   GetTitle(item: any) {
-    this.selectedTitle = item?.cf_859
-    this.activity_locations = item.locations
+    this.selectedTitle = item?.cf_859;
+    this.selectedItem = item;
+
+    this.activity_locations = item.locations;
     if (this.activity_locations) {
       this.replaceCitiesWithActiveLocations();
     }
+
+    // Create selectedItemTo with a bigger array
+    const maxLength = Math.max(
+      item?.description?.length || 0,
+      item?.Stakeholder?.length || 0,
+      item?.sector?.length || 0,
+      item?.time?.length || 0
+    );
+
+    this.selectedItemTo = [];
+
+    for (let i = 0; i < maxLength; i++) {
+      this.selectedItemTo.push({
+        cf_859: item?.cf_859 || '',
+        description: item?.description && item.description[i] ? item.description[i] : 'N/A',
+        stakeholder: item?.Stakeholder && item.Stakeholder[i] ? item.Stakeholder[i] : 'N/A',
+        sector: item?.sector && item.sector[i] ? item.sector[i] : 'N/A',
+        name: item?.name && item.name[i] ? item.name[i] : 'N/A',
+        time: item?.time && item.time[i] ? item.time[i] : 'N/A'
+      });
+    }
+    console.log(this.selectedTitle)
+    if (this.isTitleInArray(this.selectedTitle, ['Branding', 'City Branding - Flags', 'image3'])) {
+      this.sourceImage = '/assets/images/tags/branding.png';
+    } else if (this.isTitleInArray(this.selectedTitle, ['Celebrate your shirt', 'image2', 'image3'])) {
+      this.sourceImage = '/assets/images/tags/sports.png';
+    } else if (this.isTitleInArray(this.selectedTitle, ['Drone Show', 'image2', 'image3'])) {
+      this.sourceImage = '/assets/images/tags/drone-show.svg';
+    } else {
+      const defaultImages = this.getCityImg(this.selectedCity.name);
+      if (defaultImages) {
+        this.sourceImage = defaultImages[0];
+      }
+    }
+
+  }
+
+  isTitleInArray(title: string, array: string[]): boolean {
+    return array.includes(title);
   }
 
 
@@ -370,10 +412,8 @@ export class CityDetailsComponent implements OnInit {
   }
 
   replaceCitiesWithActiveLocations() {
-    console.log(this.activity_locations);
     const locationsArray = this.activity_locations.map((location: string) => {
       const [latitude, longitude] = location.split(",").map(coord => parseFloat(coord.trim()));
-      console.log(location);
       return {title: `${this.selectedTitle}`, latitude, longitude};
     });
     this.renderMap(locationsArray);
