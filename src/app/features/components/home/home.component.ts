@@ -44,13 +44,36 @@ export class HomeComponent implements OnInit {
       this.httpClient
         .get('../assets/geo/ne_110m_admin_0_countries.geojson')
         .subscribe((countries: any) => {
-          this.countries = countries.features.filter((country: any) =>
-            ['Saudi Arabia', 'Brazil', 'Russia', 'Germany', 'South Africa', 'Qatar'].includes(
-              country.properties.ADMIN
-            )
-          );
-
-
+          const sortOrder = [
+            'South Africa',
+            'Brazil',
+            'Russia',
+            'Qatar',
+            'Mexico',
+            'United States of America',
+            'Canada',
+            'Spain',
+            'Morocco',
+            'Portugal',
+            'Saudi Arabia',
+            
+          ];
+          // this.countries = countries.features.filter((country: any) =>
+          //   ['Saudi Arabia', 'Brazil', 'Russia', 'Germany', 'South Africa', 'Qatar','United States of America','Canada','Spain','Morocco','Portugal'].includes(
+          //     country.properties.ADMIN
+          //   )
+          // );
+          this.countries = countries.features
+          .filter((country: any) =>
+            sortOrder.includes(country.properties.ADMIN)
+          )
+          .sort((a: any, b: any) => {
+            return (
+              sortOrder.indexOf(a.properties.ADMIN) -
+              sortOrder.indexOf(b.properties.ADMIN)
+            );
+          });
+console.log(this.countries);
           this.myGlobe
             .polygonsData(this.countries)
             .polygonSideColor(() => '#A154A1')
@@ -156,10 +179,9 @@ export class HomeComponent implements OnInit {
 
   isHovered = false; // To track hover state
 
+  
   getCountryFlag(countryName: string): string {
     switch (countryName) {
-      case 'Saudi Arabia':
-        return 'assets/images/flags/saudi_arabia.png';
       case 'Brazil':
         return 'assets/images/flags/brazil.png';
       case 'Russia':
@@ -167,10 +189,24 @@ export class HomeComponent implements OnInit {
       case 'Germany':
         return 'assets/images/flags/germany.png';
       case 'South Africa':
-        return 'assets/images/flags/south_africa.png';
+        return 'assets/images/flags/South-Africa.png';
       case 'Qatar':
         return 'assets/images/flags/qatar.png';
-      default:
+      case 'United States of America':
+          return 'assets/images/flags/USA.png';
+      case 'Canada':
+          return 'assets/images/flags/Canada.png';
+      case 'Spain':
+          return 'assets/images/flags/Spain.png';
+      case 'Morocco':
+            return 'assets/images/flags/02.png';          
+      case 'Portugal':
+         return 'assets/images/flags/01.png';
+      case 'Saudi Arabia':
+        return 'assets/images/flags/Saudi-Arabia.png';
+      case 'Mexico':
+        return 'assets/images/flags/Mexico.png';            
+            default:
         return 'assets/images/flags/default.png'; // A default flag image for other countries
     }
   }

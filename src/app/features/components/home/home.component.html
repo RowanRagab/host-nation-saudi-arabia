@@ -7,7 +7,7 @@
     <div class="col-4"></div>
     <div class="col-12" style="margin-bottom: 80px"></div>
   </div>
-  <div class="w-75 mx-auto d-flex justify-content-between" style="padding-bottom:50px;height: 150px">
+  <div class="w-100 mx-auto d-flex justify-content-between" style="padding-bottom:50px;height: 150px">
     @for (item of countries; track item) {
       <div class="flag" (click)="onCountryClick(item)">
         <img
@@ -18,11 +18,11 @@
         <span class="text-white mx-2">
     {{ item.properties.ADMIN }}
   </span>
-        <img
+        <!-- <img
           src="assets/worldcup.png"
           alt="hover flag"
           class="hover-flag-image"
-        />
+        /> -->
       </div>
 
     }
