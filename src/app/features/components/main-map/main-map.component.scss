@@ -1,51 +1,115 @@
-.inner{
-    width: 100%;
-    color: white;
+.inner {
+  width: 100%;
+  color: white;
   max-width: 100%; /* Adjust the max width based on your needs */
   margin-left: auto;
   margin-right: auto;
-  padding-left: 20px; 
+  padding-left: 20px;
   padding-right: 25px;
   box-sizing: border-box; /* Ensure padding doesn't affect the width */
 
 }
+
 .main-map-container {
-    //height: 100vh;
-    padding: 21px 0;
-    font-size: 26px;
-    color: white;
-    background: 
-    linear-gradient(0deg, rgba(55, 34, 55, 0.5) 0%, rgb(102 0 102 / 0%) 100%), radial-gradient(44.45% 49.95% at 50% 50%, rgb(0 0 0 / 0%) 0%, rgba(0, 0, 0, 0) 100%), url('/assets/images/background.jpg');
-    background-size: cover;
-background-position:center;
-background-repeat: no-repeat;
-backdrop-filter: blur(10px); /* Apply blur effect to the background */
--webkit-backdrop-filter: blur(10px); /* For Safari compatibility */
-    .city-card {
-        .date{
-            background-color: #A154A1;
-            border-radius: 5px;
-        }
-        border-radius: 20px;
-        background: rgba(85, 170, 92, 0.75);
-        .text-content{
-            // p{
-            //     font-size: 50px;
-            // }
-        }
+  //height: 100vh;
+  padding: 21px 0;
+  font-size: 26px;
+  color: white;
+  background: linear-gradient(0deg, rgba(55, 34, 55, 0.5) 0%, rgb(102 0 102 / 0%) 100%), radial-gradient(44.45% 49.95% at 50% 50%, rgb(0 0 0 / 0%) 0%, rgba(0, 0, 0, 0) 100%), url('/assets/images/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  backdrop-filter: blur(10px); /* Apply blur effect to the background */
+  -webkit-backdrop-filter: blur(10px); /* For Safari compatibility */
+  .city-card {
+    .date {
+      background-color: #A154A1;
+      border-radius: 5px;
     }
-        .card-activity {
-            border-radius: 20px;
-        background: rgba(85, 170, 92, 0.75);
+
+    border-radius: 20px;
+    background: rgba(85, 170, 92, 0.75);
+
+    .text-content {
+      // p{
+      //     font-size: 50px;
+      // }
     }
-    .icon-container {
-        border-radius: 5px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background-color: #A154A1;
-        width: 46px;
-        height: 46px;
+  }
+
+  .card-activity {
+    border-radius: 20px;
+    background: rgba(85, 170, 92, 0.75);
+  }
+
+  .icon-container {
+    border-radius: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #A154A1;
+    width: 46px;
+    height: 46px;
+  }
+
+}
+.navbar {
+  padding-inline: 6rem;
+  height: 80px;
+  transition: background 0.5s ease;
+
+  .navbar-brand {
+    height: 100%;
+    padding-block-start: 0.5rem;
+    padding-block-end: 0.9rem;
+  }
+}
+
+.transparent-navbar {
+  background: transparent !important;
+}
+
+.scrolled-navbar {
+  background: rgba(46, 53, 105, 0.8) !important; // Dark greenish color
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+  margin-inline: 3rem;
+
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: -.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4rem;
+    height: .3rem;
+    background-color: transparent;
+    transition: background 0.5s ease;
+  }
+
+  &:hover {
+    &:after {
+      background-color: #BA4FBA; // Light green color
     }
-    
+  }
+}
+
+.nav-link.active {
+  color: #BA4FBA; // Light green color
+  cursor: pointer;
+
+  &:after {
+    background-color: #BA4FBA; // Light green color
+  }
+}
+
+ul li {
+  font-size: 14px; // Assuming $f-size-14 = 14px
+  font-weight: 500; // Assuming $font-weight-medium = 500
+  margin-inline: 1rem;
 }

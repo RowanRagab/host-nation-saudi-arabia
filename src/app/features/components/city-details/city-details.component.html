@@ -1,3 +1,68 @@
+<div class="fixed-top">
+  <nav [ngClass]="{'transparent-navbar': true, 'scrolled-navbar': isScrolled}"
+       class="navbar navbar-expand-lg">
+    <div></div>
+
+    <button class="ms-auto navbar-toggler " type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+      <span><svg width="4.5rem" height="4.5rem" viewBox="0 0 56 56" fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+          <g style="mix-blend-mode:overlay" filter="url(#filter0_i_285_5133)">
+            <path
+              d="M28 0C12.5347 0 0 12.5347 0 28C0 28.1307 -1.56636e-06 28.2707 0.00933177 28.4013C0.223998 43.68 12.6653 56 28 56C43.3347 56 55.776 43.68 55.9907 28.4013C55.9907 28.2707 56 28.14 56 28C56 12.5347 43.4653 0 28 0Z"
+              fill="#0098A1"/>
+          </g>
+          <path d="M15 18H41" stroke="#8EDD65" stroke-width="3"
+                stroke-linecap="round"/>
+          <path d="M15 28H41" stroke="#8EDD65" stroke-width="3"
+                stroke-linecap="round"/>
+          <path d="M15 38H41" stroke="#8EDD65" stroke-width="3"
+                stroke-linecap="round"/>
+          <defs>
+            <filter id="filter0_i_285_5133" x="0" y="0" width="56" height="56"
+                    filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+              <feflood flood-opacity="0" result="BackgroundImageFix"/>
+              <feblend mode="normal" in="SourceGraphic" in2="BackgroundImageFix"
+                       result="shape"/>
+              <fecolormatrix in="SourceAlpha" type="matrix"
+                             values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+                             result="hardAlpha"/>
+              <feoffset/>
+              <fegaussianblur stdDeviation="5"/>
+              <fecomposite in2="hardAlpha" operator="arithmetic" k2="-1"
+                           k3="1"/>
+              <fecolormatrix type="matrix"
+                             values="0 0 0 0 0.457999 0 0 0 0 0.808333 0 0 0 0 0.276181 0 0 0 0.5 0"/>
+            </filter>
+          </defs>
+        </svg>
+      </span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav m-auto mb-2 mb-lg-0 text-center">
+        <li class="nav-item">
+          <a class="nav-link" (click)="updateYear('11/12/2024')">
+            December 11th
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="updateYear('12/12/2024')">
+            December 12th
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" (click)="updateYear('13/12/2024')">
+            December 13th
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div></div>
+  </nav>
+</div>
+
 <div class="details-container" style="z-index: 5;">
     <div class="inner">
         <div class="row d-flex justify-content-center align-items-center gap-0">
@@ -23,32 +88,32 @@
                                 <img [src]="image" class="d-block rounded-3 w-100" alt="">
                               </div>
                             </div>
-                          
-                            <div class="btn-container">
-                              <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Previous</span>
-                              </button>
-                              <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
-                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                <span class="visually-hidden">Next</span>
-                              </button>
-                            </div>
+
+<!--                            <div class="btn-container">-->
+<!--                              <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">-->
+<!--                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>-->
+<!--                                <span class="visually-hidden">Previous</span>-->
+<!--                              </button>-->
+<!--                              <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">-->
+<!--                                <span class="carousel-control-next-icon" aria-hidden="true"></span>-->
+<!--                                <span class="visually-hidden">Next</span>-->
+<!--                              </button>-->
+<!--                            </div>-->
                           </div>
                             <div class="list">
                                 <p *ngFor="let item of activity_typs">
-                                     <span (click)="GetTitle(item.cf_859)">  <!--[ngClass]="{'active-span': selectedUserData}" -->
+                                     <span (click)="GetTitle(item)">  <!--[ngClass]="{'active-span': selectedUserData}" -->
                                         <span>{{ item.cf_859 }}</span>
                                         <span>{{ item.count }}</span>
                                     </span>
                                 </p>
                               </div>
                     </div>
-                    <div class="w-100 d-flex justify-content-end align-items-end">
-                        <div class="background w-75">
-                            <img src="/assets/images/city_details/card_bg.svg" class="w-100 h-75" alt="">
-                        </div>
-                    </div>
+<!--                    <div class="w-100 d-flex justify-content-end align-items-end">-->
+<!--                        <div class="background w-75">-->
+<!--                            <img src="/assets/images/city_details/card_bg.svg" class="w-100 h-75" alt="">-->
+<!--                        </div>-->
+<!--                    </div>-->
                 </div>
             </div>
         </div>

@@ -1,0 +1,60 @@
+.navbar {
+  padding-inline: 6rem;
+  height: 80px;
+  transition: background 0.5s ease;
+
+  .navbar-brand {
+    height: 100%;
+    padding-block-start: 0.5rem;
+    padding-block-end: 0.9rem;
+  }
+}
+
+.transparent-navbar {
+  background: transparent !important;
+}
+
+.scrolled-navbar {
+  background: rgba(46, 53, 105, 0.8) !important; // Dark greenish color
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  position: relative;
+  cursor: pointer;
+  margin-inline: 3rem;
+
+  &:after {
+    content: '';
+    position: absolute;
+    bottom: -.2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4rem;
+    height: .3rem;
+    background-color: transparent;
+    transition: background 0.5s ease;
+  }
+
+  &:hover {
+    &:after {
+      background-color: #BA4FBA; // Light green color
+    }
+  }
+}
+
+.nav-link.active {
+  color: #BA4FBA; // Light green color
+  cursor: pointer;
+
+  &:after {
+    background-color: #BA4FBA; // Light green color
+  }
+}
+
+ul li {
+  font-size: 14px; // Assuming $f-size-14 = 14px
+  font-weight: 500; // Assuming $font-weight-medium = 500
+  margin-inline: 1rem;
+}

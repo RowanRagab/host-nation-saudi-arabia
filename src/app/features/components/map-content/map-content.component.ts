@@ -1,12 +1,6 @@
-import { isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Inject, Input, NgZone, Output, PLATFORM_ID, ViewChild } from '@angular/core';
-import * as am5 from "@amcharts/amcharts5";
-import * as am5map from "@amcharts/amcharts5/map";
-import am5geodata_worldLow from "@amcharts/amcharts5-geodata/worldLow";
-import { MapPointData } from '../../../core/interfaces/map-point-data';
-import am5geodata_saudiArabia from "@amcharts/amcharts5-geodata/saudiArabiaLow"; // Import Saudi Arabia GeoJSON
-import { Router } from '@angular/router';
-import { MainService } from '../../services/main.service';
+import {Component,} from '@angular/core';
+import {Router} from '@angular/router';
+import {MainService} from '../../services/main.service';
 
 @Component({
   selector: 'app-map-content',
@@ -14,84 +8,189 @@ import { MainService } from '../../services/main.service';
   imports: [],
   templateUrl: './map-content.component.html',
   styleUrl: './map-content.component.scss',
-  providers:[MainService]
+  providers: [MainService]
 })
-export class MapContentComponent implements AfterViewInit{
-  currentLanguage: any;
+export class MapContentComponent {
+  cities = [
+    {
+      name: "Arar",
+      camelCaseKey: "arar",
+      areas: [
+        {name: "Arar", camelCaseKey: "arar"},
+        {name: "Rafha", camelCaseKey: "rafha"},
+        {name: "Turayf", camelCaseKey: "turayf"}
+      ]
+    },
+    {
+      name: "Dammam",
+      camelCaseKey: "dammam",
+      areas: [
+        {name: "Harad", camelCaseKey: "harad"},
+        {name: "Dammam", camelCaseKey: "dammam"},
+        {name: "Salwa", camelCaseKey: "salwa"},
+        {name: "Hufuf", camelCaseKey: "hufuf"},
+        {name: "Dhahran", camelCaseKey: "dhahran"},
+        {name: "Jubayl", camelCaseKey: "jubayl"},
+        {name: "Ras Tanura", camelCaseKey: "rasTanura"},
+        {name: "Ras Al Khafji", camelCaseKey: "rasAlKhafji"},
+        {name: "Hafar Al Batin", camelCaseKey: "hafarAlBatin"},
+        {name: "King Khalid Military City", camelCaseKey: "kingKhalidMilitaryCity"}
+      ]
+    },
+    {
+      name: "Sakaka",
+      camelCaseKey: "sakaka",
+      areas: [
+        {name: "Sakaka", camelCaseKey: "sakaka"},
+        {name: "Kaf", camelCaseKey: "kaf"},
+        {name: "Jawaf", camelCaseKey: "jawaf"},
+        {name: "Haql", camelCaseKey: "haql"},
+        {name: "Al Bir", camelCaseKey: "alBir"}
+      ]
+    },
+    {
+      name: "Hail",
+      camelCaseKey: "hail",
+      areas: [
+        {name: "Hail", camelCaseKey: "hail"},
+        {name: "Baqa", camelCaseKey: "baqa"},
+        {name: "Jubbah", camelCaseKey: "jubbah"}
+      ]
+    },
+    {
+      name: "Riyadh",
+      camelCaseKey: "riyadh",
+      areas: [
+        {name: "Riyadh", camelCaseKey: "riyadh"},
+        {name: "Khamasin", camelCaseKey: "khamasin"},
+        {name: "Sulayyil", camelCaseKey: "sulayyil"},
+        {name: "Layla", camelCaseKey: "layla"},
+        {name: "Halaban", camelCaseKey: "halaban"},
+        {name: "Afif", camelCaseKey: "afif"},
+        {name: "Dawadimi", camelCaseKey: "dawadimi"},
+        {name: "Sulaymaniyah", camelCaseKey: "sulaymaniyah"},
+        {name: "Majmaah", camelCaseKey: "majmaah"}
+      ]
+    },
+    {
+      name: "Najran",
+      camelCaseKey: "najran",
+      areas: [
+        {name: "Najran", camelCaseKey: "najran"},
+        {name: "Sharawrah", camelCaseKey: "sharawrah"}
+      ]
+    },
+    {
+      name: "Abha",
+      camelCaseKey: "abha",
+      areas: [
+        {name: "Abha", camelCaseKey: "abha"},
+        {name: "Qalat Bishah", camelCaseKey: "qalatBishah"},
+        {name: "Khamis Mushayt", camelCaseKey: "khamisMushayt"}
+      ]
+    },
+    {
+      name: "Buraydah",
+      camelCaseKey: "buraydah",
+      areas: [
+        {name: "Buraydah", camelCaseKey: "buraydah"},
+        {name: "Unayzah", camelCaseKey: "unayzah"}
+      ]
+    },
+    {
+      name: "Jizan",
+      camelCaseKey: "jizan",
+      areas: [
+        {name: "Jizan", camelCaseKey: "jizan"}
+      ]
+    },
+    {
+      name: "Al Baha",
+      camelCaseKey: "alBaha",
+      areas: [
+        {name: "Al Baha", camelCaseKey: "alBaha"}
+      ]
+    },
+    {
+      name: "Mekkah",
+      camelCaseKey: "mekkah",
+      areas: [
+        {name: "Mekkah", camelCaseKey: "mekkah"},
+        {name: "Rabigh", camelCaseKey: "rabigh"},
+        {name: "Jeddah", camelCaseKey: "jeddah"},
+        {name: "Qunfudhah", camelCaseKey: "qunfudhah"},
+        {name: "Taif", camelCaseKey: "taif"},
+        {name: "Rawdah", camelCaseKey: "rawdah"},
+        {name: "Zalim", camelCaseKey: "zalim"}
+      ]
+    },
+    {
+      name: "Madinah",
+      camelCaseKey: "madinah",
+      areas: [
+        {name: "Madinah", camelCaseKey: "madinah"},
+        {name: "Ula", camelCaseKey: "ula"},
+        {name: "Yanbu Al Bahr", camelCaseKey: "yanbuAlBahr"},
+        {name: "Badr Hunayn", camelCaseKey: "badrHunayn"}
+      ]
+    },
+    {
+      name: "Tabuk",
+      camelCaseKey: "tabuk",
+      areas: [
+        {name: "Tayma", camelCaseKey: "tayma"},
+        {name: "Tabuk", camelCaseKey: "tabuk"},
+        {name: "Duba", camelCaseKey: "duba"},
+        {name: "Wajh", camelCaseKey: "wajh"},
+        {name: "Umm Lajj", camelCaseKey: "ummLajj"}
+      ]
+    }
+  ];
+  selectedCity: any;
+  selectedArea: any;
 
-  @Input() defaultCityColor: any;
-  @Input() selectedCityColor: any;
-  @Input() selectedCityId: string | null = null
-  @Input() selectedCityId2: string | null = null
-  @Output() emitCityAreaData = new EventEmitter();
-
-  @ViewChild('mapSvg', { static: false }) mapSvg!: ElementRef<SVGElement>;
-  selectedCity: string | null = null;
-  selectedCityLat: string | null = null
-  selectedCityLong: string | null = null
   constructor(
-    private router:Router,
-    @Inject(PLATFORM_ID) private platformId: Object, private zone: NgZone
-  ) { }
-
-  ngOnInit(): void {
-    if (isPlatformBrowser(this.platformId)) {
-      this.currentLanguage = 'en';
-    }
-  }
-  onRegionClick(event: any): void {
-    if (event.target.id) {
-      this.selectedCity = event?.target;
-      this.selectedCityId = event?.target?.id;
-      this.selectedCityLat = event?.target?.getAttribute('data-lat');
-      this.selectedCityLong = event?.target?.getAttribute('data-lng');
-    } else {
-      this.selectedCity = null;
-      this.selectedCityId = null;
-    }
-    let data: any = {
-      id: this.selectedCityId,
-      lat: this.selectedCityLat,
-      long: this.selectedCityLong,
-      name:event?.target?.getAttribute('name')
-    }
-    this.emitCityAreaData.next({
-      selectedRegionInfo: data
-    });
-    if (this.selectedCityId) {
-      this.router.navigate([`/city-details/${this.selectedCityId}`]);
-    }
-    
+    private router: Router
+  ) {
   }
 
 
-
-
-
-
-
-
-
-  private root!: am5.Root;
-
-
-  // Run code only in the browser
-  browserOnly(f: () => void) {
-    if (isPlatformBrowser(this.platformId)) {
-      this.zone.runOutsideAngular(() => f());
-    }
-  }
-
-  ngAfterViewInit() {
-    
-  }
-
-  ngOnDestroy() {
-    // Clean up the chart when the component is destroyed
-    this.browserOnly(() => {
-      if (this.root) {
-        this.root.dispose();
+  searchCityOrArea(key: string): boolean {
+    for (const city of this.cities) {
+      if (city.camelCaseKey === key) {
+        this.selectedCity = city.camelCaseKey;
+        this.selectedArea = null;
+        return true;
       }
-    });
+
+      for (const area of city.areas) {
+        if (area.camelCaseKey === key) {
+          this.selectedCity = city.camelCaseKey;
+          this.selectedArea = area.camelCaseKey;
+          return true;
+        }
+      }
+    }
+    this.selectedCity = null;
+    this.selectedArea = null;
+    return false;
   }
+
+  onMouseEnter(key: string): void {
+    this.searchCityOrArea(key);
+
+  }
+
+  /**
+   * Handles mouse leave event and resets the selection.
+   */
+  onMouseLeave(): void {
+    this.selectedCity = null;
+    this.selectedArea = null;
+  }
+
+  selectArea(key:string): void {
+    this.router.navigate([`/city-details/${key}`]);
+  }
+
 }
