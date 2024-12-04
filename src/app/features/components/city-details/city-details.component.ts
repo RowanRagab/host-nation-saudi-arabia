@@ -264,12 +264,7 @@ export class CityDetailsComponent implements OnInit {
   GetTitle(item: any) {
     this.selectedTitle = item?.cf_859;
     this.selectedItem = item;
-
-    this.activity_locations = item.locations;
-    if (this.activity_locations) {
-      this.replaceCitiesWithActiveLocations();
-    }
-
+    console.log(this.selectedItem)
     // Create selectedItemTo with a bigger array
     const maxLength = Math.max(
       item?.description?.length || 0,
@@ -287,7 +282,8 @@ export class CityDetailsComponent implements OnInit {
         stakeholder: item?.Stakeholder && item.Stakeholder[i] ? item.Stakeholder[i] : 'N/A',
         sector: item?.sector && item.sector[i] ? item.sector[i] : 'N/A',
         name: item?.name && item.name[i] ? item.name[i] : 'N/A',
-        time: item?.time && item.time[i] ? item.time[i] : 'N/A'
+        time: item?.time && item.time[i] ? item.time[i] : 'N/A',
+        locations: item?.locations && item.locations[i] ? item.locations[i] : 'N/A',
       });
     }
     console.log(this.selectedTitle);
@@ -302,26 +298,20 @@ export class CityDetailsComponent implements OnInit {
       this.sourceImage = '/assets/images/city_details/user_sliders/user_4.svg';
     } else if (this.isTitleInArray(this.selectedTitle, ['Digital Work', 'image2', 'image3'])) {
       this.sourceImage = '/assets/images/city_details/user_sliders/user_9.svg';
-    }
-    else if (this.isTitleInArray(this.selectedTitle, ['Fireworks', 'image2', 'image3'])) {
+    } else if (this.isTitleInArray(this.selectedTitle, ['Fireworks', 'image2', 'image3'])) {
       this.sourceImage = '/assets/images/city_details/user_sliders/user_5.svg';
-    }
-
-    else if(this.selectedTitle.toLowerCase().includes('physical')) {
+    } else if (this.selectedTitle.toLowerCase().includes('physical')) {
       this.sourceImage = '/assets/images/city_details/user_sliders/user_8.svg';
-    }
-
-    else if (this.isTitleInArray(this.selectedTitle, ['Social Media', 'xxx', 'xxx'])) {
+    } else if (this.isTitleInArray(this.selectedTitle, ['Social Media', 'xxx', 'xxx'])) {
       this.sourceImage = '/assets/images/city_details/user_sliders/social.svg';
-    }
-
-    else {
+    } else {
       const defaultImages = this.getCityImg(this.selectedCity.name);
       if (defaultImages) {
         this.sourceImage = defaultImages[0];
       }
     }
 
+    this.setInitialIndex();
   }
 
   isTitleInArray(title: string, array: string[]): boolean {
@@ -430,11 +420,16 @@ export class CityDetailsComponent implements OnInit {
   }
 
   replaceCitiesWithActiveLocations() {
-    const locationsArray = this.activity_locations.map((location: string) => {
-      const [latitude, longitude] = location.split(",").map(coord => parseFloat(coord.trim()));
-      return {title: `${this.selectedTitle}`, latitude, longitude};
-    });
-    this.renderMap(locationsArray);
+    console.log(this.selectedItemToView)
+    const [latitude, longitude] = this.selectedItemToView.locations.split(",").map((coord: any) => parseFloat(coord.trim()));
+
+    const location = {
+      title: this.selectedItemToView.name + ' - ' + this.selectedItemToView.stakeholder,
+      latitude,
+      longitude
+    };
+
+    this.renderMap([location]);
   }
 
   renderMap(cities: Array<{ title: string; latitude: number; longitude: number }>) {
@@ -576,5 +571,39 @@ export class CityDetailsComponent implements OnInit {
         this.root.dispose();
       }
     });
+  }
+
+  selectedIndex: any;
+  selectedItemToView: any;
+  isCarouselDisabled: boolean = false
+
+  navigateCarousel(direction: string) {
+    const totalItems = this.selectedItemTo.length;
+
+    // Disable buttons
+    this.isCarouselDisabled = true;
+
+    if (direction === 'next') {
+      this.selectedIndex = (this.selectedIndex + 1) % totalItems;
+    } else if (direction === 'prev') {
+      this.selectedIndex = (this.selectedIndex - 1 + totalItems) % totalItems;
+    }
+
+    this.selectedItemToView = this.selectedItemTo[this.selectedIndex];
+    this.replaceCitiesWithActiveLocations();
+    console.log('Active Item:', this.selectedItemToView);
+
+    // Re-enable buttons after 0.5 seconds
+    setTimeout(() => {
+      this.isCarouselDisabled = false;
+    }, 500);
+  }
+
+
+  setInitialIndex() {
+    this.selectedIndex = 0;
+    this.selectedItemToView = this.selectedItemTo[this.selectedIndex];
+    this.replaceCitiesWithActiveLocations()
+    console.log('Active Item:', this.selectedItemToView);
   }
 }

@@ -81,7 +81,7 @@
           </div>
           <div>
             <div class="slider-container inner">
-              <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+              <div id="carouselExampleControls" class="carousel slide" >
                 <div class="carousel-inner">
                   <div *ngFor="let image of getCityImg(selectedCity.name); let i = index" class="carousel-item"
                        [class.active]="i === 0">
@@ -104,18 +104,13 @@
               </div>
               <div class="list">
                 <p *ngFor="let item of activity_typs">
-                                     <span (click)="GetTitle(item)">  <!--[ngClass]="{'active-span': selectedUserData}" -->
+                                     <span (click)="GetTitle(item)">
                                         <span>{{ item.cf_859 }}</span>
                                         <span>{{ item.count }}</span>
                                     </span>
                 </p>
               </div>
             </div>
-            <!--                    <div class="w-100 d-flex justify-content-end align-items-end">-->
-            <!--                        <div class="background w-75">-->
-            <!--                            <img src="/assets/images/city_details/card_bg.svg" class="w-100 h-75" alt="">-->
-            <!--                        </div>-->
-            <!--                    </div>-->
           </div>
         </div>
       </div>
@@ -125,7 +120,7 @@
           {{ selectedTitle }}
         </div>
         <hr style="color: rgb(0, 255, 0); margin-top: 0;">
-        <div id="userCardContainer" class="carousel slide" data-bs-ride="carousel">
+        <div id="userCardContainer" class="carousel slide">
           <div class="carousel-inner">
             <div *ngFor="let item of selectedItemTo; let i = index" class="carousel-item" [class.active]="i === 0">
               <div class="position-relative rounded-4 h-100">
@@ -134,7 +129,7 @@
                   class="rounded-3 layout px-4 w-100 position-absolute fs-6 d-flex flex-column justify-content-center align-items-start"
                   style="inset: 0; background: transparent !important; color: white !important; z-index: 10;">
                   <h4>{{ item.name }}</h4>
-                  <p class="text-shadow">{{ item.description || 'No description available' }}</p>
+                  <p class="text-shadow">{{ (item.description | slice:0:100) || 'No description available' }}</p>
                   <div class="row w-100">
                     <hr class="m-0">
                     <p class="mb-2 text-shadow"><strong>Stakeholder: </strong>{{ item.stakeholder }}</p>
@@ -147,11 +142,11 @@
           </div>
         </div>
         <div class="d-flex justify-content-center py-2">
-          <button class="carousel-control-prev" type="button" data-bs-target="#userCardContainer" data-bs-slide="prev">
+          <button [disabled]="isCarouselDisabled" (click)="navigateCarousel('prev')" class="carousel-control-prev" type="button" data-bs-target="#userCardContainer" data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Previous</span>
           </button>
-          <button class="carousel-control-next" type="button" data-bs-target="#userCardContainer" data-bs-slide="next">
+          <button [disabled]="isCarouselDisabled" (click)="navigateCarousel('next')" class="carousel-control-next" type="button" data-bs-target="#userCardContainer" data-bs-slide="next">
             <span class="carousel-control-next-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Next</span>
           </button>
