@@ -15,8 +15,8 @@
           alt="{{ item.properties.ADMIN }} flag"
           class="flag-image mx-2"
         />
-        <span class="text-white mx-2">
-    {{ item.properties.ADMIN }}
+        <span class="text-white mx-2" style="font-size: smaller;">
+    {{ (item.properties.ADMIN == "United States of America") ? "America": item.properties.ADMIN}}
   </span>
         <!-- <img
           src="assets/worldcup.png"
