@@ -290,14 +290,32 @@ export class CityDetailsComponent implements OnInit {
         time: item?.time && item.time[i] ? item.time[i] : 'N/A'
       });
     }
-    console.log(this.selectedTitle)
+    console.log(this.selectedTitle);
+    this.sourceImage = ''
     if (this.isTitleInArray(this.selectedTitle, ['Branding', 'City Branding - Flags', 'image3'])) {
       this.sourceImage = '/assets/images/tags/branding.png';
     } else if (this.isTitleInArray(this.selectedTitle, ['Celebrate your shirt', 'image2', 'image3'])) {
       this.sourceImage = '/assets/images/tags/sports.png';
     } else if (this.isTitleInArray(this.selectedTitle, ['Drone Show', 'image2', 'image3'])) {
       this.sourceImage = '/assets/images/tags/drone-show.svg';
-    } else {
+    } else if (this.isTitleInArray(this.selectedTitle, ['Collaboration', 'image2', 'image3'])) {
+      this.sourceImage = '/assets/images/city_details/user_sliders/user_4.svg';
+    } else if (this.isTitleInArray(this.selectedTitle, ['Digital Work', 'image2', 'image3'])) {
+      this.sourceImage = '/assets/images/city_details/user_sliders/user_9.svg';
+    }
+    else if (this.isTitleInArray(this.selectedTitle, ['Fireworks', 'image2', 'image3'])) {
+      this.sourceImage = '/assets/images/city_details/user_sliders/user_5.svg';
+    }
+
+    else if(this.selectedTitle.toLowerCase().includes('physical')) {
+      this.sourceImage = '/assets/images/city_details/user_sliders/user_8.svg';
+    }
+
+    else if (this.isTitleInArray(this.selectedTitle, ['Social Media', 'xxx', 'xxx'])) {
+      this.sourceImage = '/assets/images/city_details/user_sliders/social.svg';
+    }
+
+    else {
       const defaultImages = this.getCityImg(this.selectedCity.name);
       if (defaultImages) {
         this.sourceImage = defaultImages[0];

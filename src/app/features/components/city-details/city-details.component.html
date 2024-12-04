@@ -71,7 +71,7 @@
           <div id="mapDiv" style="width: 100%; font-size: 16px !important;"></div>
         </div>
       </div>
-      <div class="col-md-3 mb-4" style="margin-top: 60px;">
+      <div class="col-md-3 mb-4" style="margin-top: 20px;">
         <div class="city-card ">
           <div class="inner py-1 fw-bold text-center d-flex justify-content-center align-items-center">
             {{ selectedCity?.name }}
@@ -81,7 +81,6 @@
           </div>
           <div>
             <div class="slider-container inner">
-
               <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
                 <div class="carousel-inner">
                   <div *ngFor="let image of getCityImg(selectedCity.name); let i = index" class="carousel-item"

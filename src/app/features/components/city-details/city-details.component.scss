@@ -149,6 +149,14 @@
       }
 
       .list {
+        max-height: 50vh;
+        overflow-y: auto;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+
         //padding: 20px 0;
         p {
           background-color: transparent;
@@ -301,7 +309,8 @@ ul li {
 .text-shadow {
   text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
 }
-img{
+
+img {
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
