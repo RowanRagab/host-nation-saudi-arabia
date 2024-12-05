@@ -1,6 +1,6 @@
 import {Component, HostListener, NgZone, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {GoogleMap, GoogleMapsModule} from "@angular/google-maps";
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, RouterLink} from "@angular/router";
 import {MainService} from "../../services/main.service";
 import {NgClass, NgForOf, SlicePipe} from "@angular/common";
 
@@ -12,7 +12,8 @@ import {NgClass, NgForOf, SlicePipe} from "@angular/common";
         GoogleMapsModule,
         NgForOf,
         SlicePipe,
-        NgClass
+        NgClass,
+        RouterLink
     ],
     templateUrl: './event-details.component.html',
     styleUrl: './event-details.component.scss'
@@ -44,6 +45,13 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             data_lng: 42.7260,
             data_lat: 17.3028,
             camelCaseKey: "jizan",
+            img: ['/assets/images/city_details/slider_img/Jizan.svg']
+        },
+        {
+            name: "Jeddah",
+            data_lng: 39.1925,
+            data_lat: 21.4858,
+            camelCaseKey: "jeddah",
             img: ['/assets/images/city_details/slider_img/Jizan.svg']
         },
         {
@@ -104,6 +112,13 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             data_lng: 43.2716,
             data_lat: 25.9478,
             camelCaseKey: "buraydah",
+            img: ['/assets/images/city_details/slider_img/Al Quassim.svg']
+        },
+        {
+            name: "Al Taif",
+            data_lng: 40.4255,
+            data_lat: 21.2854,
+            camelCaseKey: "taif",
             img: ['/assets/images/city_details/slider_img/Al Quassim.svg']
         },
         {
@@ -392,7 +407,11 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
         });
         if (this.currentCityCode) {
             this.selectedCityData = this.allCities.find(city => city.camelCaseKey === this.currentCityCode);
-            this.center = {lat: this.selectedCityData.data_lat, lng: this.selectedCityData.data_lng};
+            this.selectedCityData ?
+                this.center = {
+                    lat: this.selectedCityData.data_lat,
+                    lng: this.selectedCityData.data_lng
+                } : this.center = {lat: 23.8859, lng: 45.0792};
             this.zoom = 8;
         }
         this.fetchData()
@@ -465,11 +484,9 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             this.sourceImage = '/assets/images/city_details/user_sliders/Installations & artworks_2.png';
         } else if (this.checkKeywords(['fan'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/Fanzone.png';
-        }
-        else if (this.checkKeywords(['internal'])) {
+        } else if (this.checkKeywords(['internal'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/internal events.png';
-        }
-        else if (this.checkKeywords(['software'])) {
+        } else if (this.checkKeywords(['software'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/software.png';
         } else {
             const defaultImages = this.getCityImg(this.selectedCityData.name);
@@ -479,7 +496,12 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
         }
         this.setInitialIndex();
         this.loadMarkers();
-        this.center = {lat: this.selectedCityData.data_lat, lng: this.selectedCityData.data_lng};
+        this.selectedCityData ?
+            this.center = {
+                lat: this.selectedCityData.data_lat,
+                lng: this.selectedCityData.data_lng
+            } : this.center = {lat: 23.8859, lng: 45.0792};
+        this.zoom = 8;
         this.zoom = 8;
     }
 
