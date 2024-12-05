@@ -115,7 +115,7 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             img: ['/assets/images/city_details/slider_img/Al Quassim.svg']
         },
         {
-            name: "Al Taif",
+            name: "Taif",
             data_lng: 40.4255,
             data_lat: 21.2854,
             camelCaseKey: "taif",
@@ -488,6 +488,12 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             this.sourceImage = '/assets/images/city_details/user_sliders/internal events.png';
         } else if (this.checkKeywords(['software'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/software.png';
+        } else if (this.checkKeywords(['announcement'])) {
+            this.sourceImage = '/assets/images/city_details/user_sliders/announcement moment.png';
+        } else if (this.checkKeywords(['out of home'])) {
+            this.sourceImage = '/assets/images/city_details/user_sliders/outofhome.png';
+        } else if (this.checkKeywords(['competition'])) {
+            this.sourceImage = '/assets/images/city_details/user_sliders/competitions.png';
         } else {
             const defaultImages = this.getCityImg(this.selectedCityData.name);
             if (defaultImages) {
@@ -502,16 +508,12 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
                 lng: this.selectedCityData.data_lng
             } : this.center = {lat: 23.8859, lng: 45.0792};
         this.zoom = 8;
-        this.zoom = 8;
     }
 
     checkKeywords(keywords: string[]): boolean {
         return keywords.some(keyword => this.selectedType.cf_859.toLowerCase().includes(keyword.toLowerCase()));
     }
 
-    isTitleInArray(title: string, array: string[]): boolean {
-        return array.includes(title);
-    }
 
     selectedIndex: any;
     selectedItemToView: any;
