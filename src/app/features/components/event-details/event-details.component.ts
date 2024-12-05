@@ -465,7 +465,11 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             this.sourceImage = '/assets/images/city_details/user_sliders/Installations & artworks_2.png';
         } else if (this.checkKeywords(['fan'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/Fanzone.png';
-        } else if (this.checkKeywords(['software'])) {
+        }
+        else if (this.checkKeywords(['internal'])) {
+            this.sourceImage = '/assets/images/city_details/user_sliders/internal events.png';
+        }
+        else if (this.checkKeywords(['software'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/software.png';
         } else {
             const defaultImages = this.getCityImg(this.selectedCityData.name);
