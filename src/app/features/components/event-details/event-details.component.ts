@@ -494,6 +494,8 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             this.sourceImage = '/assets/images/city_details/user_sliders/outofhome.png';
         } else if (this.checkKeywords(['competition'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/competitions.png';
+        } else if (this.checkKeywords(['public'])) {
+            this.sourceImage = '/assets/images/city_details/user_sliders/public viewing.png';
         } else {
             const defaultImages = this.getCityImg(this.selectedCityData.name);
             if (defaultImages) {
