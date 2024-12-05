@@ -419,7 +419,7 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
 
 
     fetchData() {
-        this.mainService.getDetails(this.selectedCityData?.name, '').subscribe(
+        this.mainService.getDetails(this.selectedCityData?.camelCaseKey, '').subscribe(
             (res: any) => {
                 this.data = res.data.activity_typs
                 for (let i = 0; i < this.data.length; i++) {
