@@ -43,6 +43,10 @@ google-map .map-container {
     margin-top: 20px;
     height: 64vh;
     max-height: 62vh;
+    overflow-y: scroll;
+    &::-webkit-scrollbar {
+      display: none;
+    }
 
     p {
       background-color: transparent;

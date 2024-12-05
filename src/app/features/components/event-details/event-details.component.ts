@@ -194,6 +194,7 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
     fullscreenControl: true,
   };
   data: any;
+  totalActivities: number = 0;
   currentCityCode: any;
   selectedCityData: any;
 
@@ -221,7 +222,9 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
     this.mainService.getDetails(this.selectedCityData?.name, '').subscribe(
       (res: any) => {
         this.data = res.data.activity_typs
-        console.log(this.data)
+        for(let i = 0; i < this.data.length; i++) {
+          this.totalActivities += this.data[i].count
+        }
       });
   }
 
@@ -252,12 +255,12 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
         index: i
       });
     }
-    console.log(this.selectedTypeActivities)
 
+    console.log(this.selectedType.cf_859)
     this.sourceImage = ''
     if (this.isTitleInArray(this.selectedType.cf_859, ['Branding', 'City Branding - Flags', 'image3'])) {
       this.sourceImage = '/assets/images/tags/branding.png';
-    } else if (this.isTitleInArray(this.selectedType.cf_859, ['Celebrate your shirt', 'image2', 'image3'])) {
+    } else if (this.isTitleInArray(this.selectedType.cf_859, ['Celebrate your shirt', 'Football Tournament / Sports Activities', 'image3'])) {
       this.sourceImage = '/assets/images/tags/sports.png';
     } else if (this.isTitleInArray(this.selectedType.cf_859, ['Drone Show', 'image2', 'image3'])) {
       this.sourceImage = '/assets/images/tags/drone-show.svg';

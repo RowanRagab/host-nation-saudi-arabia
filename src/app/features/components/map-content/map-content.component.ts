@@ -1,4 +1,4 @@
-import {Component,} from '@angular/core';
+import {Component, Input,} from '@angular/core';
 import {Router} from '@angular/router';
 import {MainService} from '../../services/main.service';
 
@@ -148,6 +148,7 @@ export class MapContentComponent {
   ];
   selectedCity: any;
   selectedArea: any;
+  @Input() activeCities: any;
 
   constructor(
     private router: Router
@@ -189,7 +190,7 @@ export class MapContentComponent {
     this.selectedArea = null;
   }
 
-  selectArea(key:string): void {
+  selectArea(key: string): void {
     this.router.navigate([`/event-details/${key}`]);
   }
 
