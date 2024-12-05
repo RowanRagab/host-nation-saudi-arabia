@@ -154,41 +154,215 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             img: ['/assets/images/city_details/slider_img/slider_4.svg'],
             camelCaseKey: "ula"
         },
-        {name: "Rafha", camelCaseKey: "rafha", img: ['/assets/images/new-cities/Rafha.png'], data_lng: 43.5786, data_lat: 30.0261},
-        {name: "Turayf", camelCaseKey: "turayf", img: ['/assets/images/new-cities/Turayf.png'], data_lng: 41.0182, data_lat: 29.4004},
-        {name: "Harad", camelCaseKey: "harad", img: ['/assets/images/new-cities/Harad.png'], data_lng: 42.6284, data_lat: 19.4234},
-        {name: "Dammam", camelCaseKey: "dammam", img: ['/assets/images/new-cities/Dammam.png'], data_lng: 49.9777, data_lat: 26.4207},
-        {name: "Salwa", camelCaseKey: "salwa", img: ['/assets/images/new-cities/Salwa.png'], data_lng: 47.8887, data_lat: 25.0575},
-        {name: "Hufuf", camelCaseKey: "hufuf", img: ['/assets/images/new-cities/Hufuf.png'], data_lng: 49.5946, data_lat: 25.3832},
-        {name: "Dhahran", camelCaseKey: "dhahran", img: ['/assets/images/new-cities/Dhahran.png'], data_lng: 50.1325, data_lat: 26.2664},
-        {name: "Jubayl", camelCaseKey: "jubayl", img: ['/assets/images/new-cities/xxxxx'], data_lng: 49.9740, data_lat: 27.0301},
-        {name: "Ras Tanura", camelCaseKey: "rasTanura", img: ['/assets/images/new-cities/Ras Tanura.png'], data_lng: 50.0850, data_lat: 26.5587},
-        {name: "Ras Al Khafji", camelCaseKey: "rasAlKhafji", img: ['/assets/images/new-cities/Ras Al Khafji.png'], data_lng: 48.4569, data_lat: 28.4377},
-        {name: "Hafar Al Batin", camelCaseKey: "hafarAlBatin", img: ['/assets/images/new-cities/Hafar Al Batin.png'], data_lng: 46.0792, data_lat: 27.3359},
+        {
+            name: "Rafha",
+            camelCaseKey: "rafha",
+            img: ['/assets/images/new-cities/Rafha.png'],
+            data_lng: 43.5786,
+            data_lat: 30.0261
+        },
+        {
+            name: "Turayf",
+            camelCaseKey: "turayf",
+            img: ['/assets/images/new-cities/Turayf.png'],
+            data_lng: 41.0182,
+            data_lat: 29.4004
+        },
+        {
+            name: "Harad",
+            camelCaseKey: "harad",
+            img: ['/assets/images/new-cities/Harad.png'],
+            data_lng: 42.6284,
+            data_lat: 19.4234
+        },
+        {
+            name: "Dammam",
+            camelCaseKey: "dammam",
+            img: ['/assets/images/new-cities/Dammam.png'],
+            data_lng: 49.9777,
+            data_lat: 26.4207
+        },
+        {
+            name: "Salwa",
+            camelCaseKey: "salwa",
+            img: ['/assets/images/new-cities/Salwa.png'],
+            data_lng: 47.8887,
+            data_lat: 25.0575
+        },
+        {
+            name: "Hufuf",
+            camelCaseKey: "hufuf",
+            img: ['/assets/images/new-cities/Hufuf.png'],
+            data_lng: 49.5946,
+            data_lat: 25.3832
+        },
+        {
+            name: "Dhahran",
+            camelCaseKey: "dhahran",
+            img: ['/assets/images/new-cities/Dhahran.png'],
+            data_lng: 50.1325,
+            data_lat: 26.2664
+        },
+        {
+            name: "Jubayl",
+            camelCaseKey: "jubayl",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 49.9740,
+            data_lat: 27.0301
+        },
+        {
+            name: "Ras Tanura",
+            camelCaseKey: "rasTanura",
+            img: ['/assets/images/new-cities/Ras Tanura.png'],
+            data_lng: 50.0850,
+            data_lat: 26.5587
+        },
+        {
+            name: "Ras Al Khafji",
+            camelCaseKey: "rasAlKhafji",
+            img: ['/assets/images/new-cities/Ras Al Khafji.png'],
+            data_lng: 48.4569,
+            data_lat: 28.4377
+        },
+        {
+            name: "Hafar Al Batin",
+            camelCaseKey: "hafarAlBatin",
+            img: ['/assets/images/new-cities/Hafar Al Batin.png'],
+            data_lng: 46.0792,
+            data_lat: 27.3359
+        },
         {
             name: "King Khalid Military City",
             camelCaseKey: "kingKhalidMilitaryCity",
             img: ['/assets/images/new-cities/xxxxx'], data_lng: 46.2636,
             data_lat: 27.9500
         },
-        {name: "Sakaka", camelCaseKey: "sakaka", img: ['/assets/images/new-cities/xxxxx'], data_lng: 40.2001, data_lat: 29.9774},
-        {name: "Kaf", camelCaseKey: "kaf", img: ['/assets/images/new-cities/xxxxx'], data_lng: 38.1267, data_lat: 29.3377},
-        {name: "Haql", camelCaseKey: "haql", img: ['/assets/images/new-cities/xxxxx'], data_lng: 35.4756, data_lat: 28.3593},
-        {name: "Al Bir", camelCaseKey: "alBir", img: ['/assets/images/new-cities/xxxxx'], data_lng: 39.5859, data_lat: 24.6382},
-        {name: "Jubbah", camelCaseKey: "jubbah", img: ['/assets/images/new-cities/Jubayl.png'], data_lng: 40.2657, data_lat: 27.3214},
-        {name: "Khamasin", camelCaseKey: "khamasin", img: ['/assets/images/new-cities/xxxxx'], data_lng: 39.6007, data_lat: 25.0341},
-        {name: "Sulayyil", camelCaseKey: "sulayyil", img: ['/assets/images/new-cities/xxxxx'], data_lng: 40.3031, data_lat: 22.7798},
-        {name: "Layla", camelCaseKey: "layla", img: ['/assets/images/new-cities/xxxxx'], data_lng: 39.0200, data_lat: 23.7656},
-        {name: "Halaban", camelCaseKey: "halaban", img: ['/assets/images/new-cities/xxxxx'], data_lng: 40.3689, data_lat: 25.6782},
-        {name: "Afif", camelCaseKey: "afif", img: ['/assets/images/new-cities/xxxxx'], data_lng: 40.6335, data_lat: 24.4122},
-        {name: "Dawadimi", camelCaseKey: "dawadimi", img: ['/assets/images/new-cities/xxxxx'], data_lng: 41.2762, data_lat: 24.4773},
-        {name: "Sulaymaniyah", camelCaseKey: "sulaymaniyah", img: ['/assets/images/new-cities/xxxxx'], data_lng: 40.8650, data_lat: 29.8140},
-        {name: "Majmaah", camelCaseKey: "majmaah", img: ['/assets/images/new-cities/xxxxx'], data_lng: 39.8737, data_lat: 24.7534},
-        {name: "Qalat Bishah", camelCaseKey: "qalatBishah", img: ['/assets/images/new-cities/xxxxx'], data_lng: 40.9076, data_lat: 25.1297},
-        {name: "Khamis Mushayt", camelCaseKey: "khamisMushayt", img: ['/assets/images/new-cities/xxxxx'], data_lng: 42.7445, data_lat: 18.3003},
-        {name: "Unayzah", camelCaseKey: "unayzah", img: ['/assets/images/new-cities/xxxxx'], data_lng: 41.5644, data_lat: 26.0996},
-        {name: "Al Khobar", camelCaseKey: "alKhobar", img: ['/assets/images/new-cities/xxxxx'], data_lng: 50.2047, data_lat: 26.2121},
-        {name: "Muzahmiyah", camelCaseKey: "muzahmiyah", img: ['/assets/images/new-cities/xxxxx'], data_lng: 39.6069, data_lat: 24.8041}
+        {
+            name: "Sakaka",
+            camelCaseKey: "sakaka",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 40.2001,
+            data_lat: 29.9774
+        },
+        {
+            name: "Kaf",
+            camelCaseKey: "kaf",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 38.1267,
+            data_lat: 29.3377
+        },
+        {
+            name: "Haql",
+            camelCaseKey: "haql",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 35.4756,
+            data_lat: 28.3593
+        },
+        {
+            name: "Al Bir",
+            camelCaseKey: "alBir",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 39.5859,
+            data_lat: 24.6382
+        },
+        {
+            name: "Jubbah",
+            camelCaseKey: "jubbah",
+            img: ['/assets/images/new-cities/Jubayl.png'],
+            data_lng: 40.2657,
+            data_lat: 27.3214
+        },
+        {
+            name: "Khamasin",
+            camelCaseKey: "khamasin",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 39.6007,
+            data_lat: 25.0341
+        },
+        {
+            name: "Sulayyil",
+            camelCaseKey: "sulayyil",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 40.3031,
+            data_lat: 22.7798
+        },
+        {
+            name: "Layla",
+            camelCaseKey: "layla",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 39.0200,
+            data_lat: 23.7656
+        },
+        {
+            name: "Halaban",
+            camelCaseKey: "halaban",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 40.3689,
+            data_lat: 25.6782
+        },
+        {
+            name: "Afif",
+            camelCaseKey: "afif",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 40.6335,
+            data_lat: 24.4122
+        },
+        {
+            name: "Dawadimi",
+            camelCaseKey: "dawadimi",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 41.2762,
+            data_lat: 24.4773
+        },
+        {
+            name: "Sulaymaniyah",
+            camelCaseKey: "sulaymaniyah",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 40.8650,
+            data_lat: 29.8140
+        },
+        {
+            name: "Majmaah",
+            camelCaseKey: "majmaah",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 39.8737,
+            data_lat: 24.7534
+        },
+        {
+            name: "Qalat Bishah",
+            camelCaseKey: "qalatBishah",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 40.9076,
+            data_lat: 25.1297
+        },
+        {
+            name: "Khamis Mushayt",
+            camelCaseKey: "khamisMushayt",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 42.7445,
+            data_lat: 18.3003
+        },
+        {
+            name: "Unayzah",
+            camelCaseKey: "unayzah",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 41.5644,
+            data_lat: 26.0996
+        },
+        {
+            name: "Al Khobar",
+            camelCaseKey: "alKhobar",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 50.2047,
+            data_lat: 26.2121
+        },
+        {
+            name: "Muzahmiyah",
+            camelCaseKey: "muzahmiyah",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 39.6069,
+            data_lat: 24.8041
+        }
     ];
     map!: google.maps.Map
     center: google.maps.LatLngLiteral = {lat: 24.7136, lng: 46.6753};
@@ -271,10 +445,10 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             this.sourceImage = '/assets/images/tags/drone-show.svg';
         } else if (this.isTitleInArray(this.selectedType.cf_859, ['Collaboration', 'image2', 'image3'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/user_4.svg';
-        } else if (this.isTitleInArray(this.selectedType.cf_859, ['Digital Work', 'image2', 'image3'])) {
+        } else if (this.checkKeywords(['digital'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/user_9.svg';
         } else if (this.checkKeywords(['firework'])) {
-            this.sourceImage = '/assets/images/city_details/user_sliders/user_5.svg';
+            this.sourceImage = '/assets/images/city_details/user_sliders/fireworks.png';
         } else if (this.selectedType.cf_859.toLowerCase().includes('physical')) {
             this.sourceImage = '/assets/images/city_details/user_sliders/user_8.svg';
         } else if (this.isTitleInArray(this.selectedType.cf_859, ['Social Media', 'xxx', 'xxx'])) {
@@ -282,9 +456,13 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
         } else if (this.checkKeywords(['vr'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/Booth & VR_1.png';
         } else if (this.checkKeywords(['sport', 'shirt', 'football'])) {
-            this.sourceImage = '/assets/images/tags/sports.png';
+            this.sourceImage = '/assets/images/city_details/user_sliders/Sports Activities.png';
         } else if (this.checkKeywords(['celebratory'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/Celeboratory events.png';
+        } else if (this.checkKeywords(['light'])) {
+            this.sourceImage = '/assets/images/city_details/user_sliders/lighting fixture.png';
+        } else if (this.checkKeywords(['installation', 'art'])) {
+            this.sourceImage = '/assets/images/city_details/user_sliders/Installations & artworks_2.png';
         } else {
             const defaultImages = this.getCityImg(this.selectedCityData.name);
             if (defaultImages) {
