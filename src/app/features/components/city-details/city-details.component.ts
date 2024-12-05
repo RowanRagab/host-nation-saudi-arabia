@@ -595,10 +595,7 @@ export class CityDetailsComponent implements OnInit {
 
   navigateCarousel(direction: string) {
     const totalItems = this.selectedItemTo.length;
-
-    // Disable buttons
     this.isCarouselDisabled = true;
-
     if (direction === 'next') {
       this.selectedIndex = (this.selectedIndex + 1) % totalItems;
     } else if (direction === 'prev') {

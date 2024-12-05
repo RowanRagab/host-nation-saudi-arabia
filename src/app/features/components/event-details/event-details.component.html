@@ -1,1 +1,79 @@
-<p>event-details works!</p>
+<div class="main-page-container" style="height: 100vh; width: 100%;">
+  <google-map height="100vh" width="100%"
+              [center]="center"
+              [zoom]="zoom"
+              [options]="mapOptions">
+    <map-marker (mapClick)="selectMarkerFromMap(marker)" *ngFor="let marker of markerPositions"
+                [position]="{ lat: marker.lat, lng: marker.lng }"
+                [options]="marker.markerOptions"
+                [label]="marker.label">
+    </map-marker>
+  </google-map>
+
+  <div class="city-card">
+    <div class="inner py-1 fw-bold text-center d-flex justify-content-center align-items-center">
+      {{ selectedCityData?.name }}
+    </div>
+    <div class="inner">
+      <hr style="color: rgb(0, 255, 0); margin-top: 0;">
+    </div>
+    <div>
+      <div class="slider-container inner">
+        <div id="carouselExampleControls" class="carousel">
+          <div class="carousel-inner">
+            <div *ngFor="let image of getCityImg(selectedCityData.name); let i = index" class="carousel-item"
+                 [class.active]="i === 0">
+              <img [src]="image" class="d-block rounded-3 w-100" alt="">
+            </div>
+          </div>
+        </div>
+        <div class="list">
+          <p *ngFor="let item of data" style="padding-right: 10px; white-space: normal; overflow-wrap: break-word;">
+            <span (click)="selectType(item)">
+              <span class="pe-2">{{ item.cf_859 }}</span>
+              <span>{{ item.count }}</span>
+            </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="absolute-card" [class.transition-card]="selectedType"
+       style="width: 30rem !important;">
+    <div class="inner fw-bold text-center py-1 d-flex justify-content-center align-items-center">
+      {{ selectedType?.cf_859 }}
+    </div>
+    <hr style="color: rgb(0, 255, 0); margin-top: 0;">
+    <div id="userCardContainer" class="carousel slide">
+      <div class="carousel-inner">
+        <div *ngFor="let item of selectedTypeActivities; let i = index" class="carousel-item" [class.active]="i === 0">
+          <div class="position-relative rounded-4 h-100">
+            <img [src]="sourceImage" class="rounded-3 w-100" style="max-height: 20rem">
+            <div
+              class="rounded-3 layout px-4 w-100 position-absolute fs-6 d-flex flex-column justify-content-center align-items-start"
+              style="inset: 0; background: transparent !important; color: white !important; z-index: 10;">
+              <h4>{{ item.name }}</h4>
+              <p class="text-shadow">{{ (item.description | slice:0:100) || 'No description available' }}</p>
+              <div class="row w-100">
+                <hr class="m-0">
+                <p class="mb-2 text-shadow"><strong>Stakeholder: </strong>{{ item.stakeholder }}</p>
+                <p class="mb-2 text-shadow"><strong>Sector: </strong>{{ item.sector }}</p>
+                <p class="mb-2 text-shadow"><strong>Start Time: </strong>{{ item.time }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex justify-content-center py-2">
+      <button [disabled]="isCarouselDisabled" (click)="navigateCarousel('prev')" class="carousel-control-prev" type="button" data-bs-target="#userCardContainer" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button [disabled]="isCarouselDisabled" (click)="navigateCarousel('next')" class="carousel-control-next" type="button" data-bs-target="#userCardContainer" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </div>
+</div>

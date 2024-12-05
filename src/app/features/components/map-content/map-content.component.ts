@@ -190,7 +190,7 @@ export class MapContentComponent {
   }
 
   selectArea(key:string): void {
-    this.router.navigate([`/city-details/${key}`]);
+    this.router.navigate([`/event-details/${key}`]);
   }
 
 }
