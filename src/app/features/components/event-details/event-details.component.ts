@@ -1,23 +1,32 @@
-import {Component, NgZone, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {Component, HostListener, NgZone, OnDestroy, OnInit, ViewChild} from '@angular/core';
 import {GoogleMap, GoogleMapsModule} from "@angular/google-maps";
 import {ActivatedRoute} from "@angular/router";
 import {MainService} from "../../services/main.service";
-import {NgForOf, SlicePipe} from "@angular/common";
+import {NgClass, NgForOf, SlicePipe} from "@angular/common";
 
 
 @Component({
   selector: 'app-event-details',
   standalone: true,
-  imports: [
-    GoogleMapsModule,
-    NgForOf,
-    SlicePipe
-  ],
+    imports: [
+        GoogleMapsModule,
+        NgForOf,
+        SlicePipe,
+        NgClass
+    ],
   templateUrl: './event-details.component.html',
   styleUrl: './event-details.component.scss'
 })
 export class EventDetailsComponent implements OnInit, OnDestroy {
-  // @ViewChild(GoogleMap) map!: GoogleMap;
+  isScrolled = false;
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isScrolled = window.pageYOffset > 50;
+  }
+  updateYear(newDate: string) {
+    console.log(newDate);
+  }
   allCities = [
     {
       id: "2",

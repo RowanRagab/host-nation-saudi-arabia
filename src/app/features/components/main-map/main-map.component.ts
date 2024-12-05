@@ -19,11 +19,12 @@ import am5themes_Animated from '@amcharts/amcharts5/themes/Animated';
 
 import { MapContentComponent } from '../map-content/map-content.component';
 import { MainService } from '../../services/main.service';
+import {FooterComponent} from "../../../layout/footer/footer.component";
 
 @Component({
   selector: 'app-main-map',
   standalone: true,
-  imports: [CommonModule, HttpClientModule , MapContentComponent],
+    imports: [CommonModule, HttpClientModule, MapContentComponent, FooterComponent],
   templateUrl: './main-map.component.html',
   styleUrls: ['./main-map.component.scss'],
   providers:[MainService]

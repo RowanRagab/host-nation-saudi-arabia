@@ -2,11 +2,12 @@ import {Component, HostListener, OnInit} from '@angular/core';
 import {Router, RouterLink} from '@angular/router';
 import {HttpClient, HttpClientModule} from "@angular/common/http";
 import Globe from "globe.gl";
+import {FooterComponent} from "../../../layout/footer/footer.component";
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, HttpClientModule],
+  imports: [RouterLink, HttpClientModule, FooterComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -56,7 +57,7 @@ export class HomeComponent implements OnInit {
             'Morocco',
             'Portugal',
             'Saudi Arabia',
-            
+
           ];
           // this.countries = countries.features.filter((country: any) =>
           //   ['Saudi Arabia', 'Brazil', 'Russia', 'Germany', 'South Africa', 'Qatar','United States of America','Canada','Spain','Morocco','Portugal'].includes(
@@ -179,7 +180,7 @@ console.log(this.countries);
 
   isHovered = false; // To track hover state
 
-  
+
   getCountryFlag(countryName: string): string {
     switch (countryName) {
       case 'Brazil':
@@ -199,13 +200,13 @@ console.log(this.countries);
       case 'Spain':
           return 'assets/images/flags/Spain.png';
       case 'Morocco':
-            return 'assets/images/flags/02.png';          
+            return 'assets/images/flags/02.png';
       case 'Portugal':
          return 'assets/images/flags/01.png';
       case 'Saudi Arabia':
         return 'assets/images/flags/Saudi-Arabia.png';
       case 'Mexico':
-        return 'assets/images/flags/Mexico.png';            
+        return 'assets/images/flags/Mexico.png';
             default:
         return 'assets/images/flags/default.png'; // A default flag image for other countries
     }
@@ -213,5 +214,5 @@ console.log(this.countries);
   trackByCountry(index: number, item: any): string {
     return item.properties.ADMIN;
   }
-  
+
 }
