@@ -441,17 +441,17 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
         this.sourceImage = ''
         if (this.checkKeywords(['brand', 'flag'])) {
             this.sourceImage = '/assets/images/tags/branding.png';
-        } else if (this.isTitleInArray(this.selectedType.cf_859, ['Drone Show', 'image2', 'image3'])) {
+        } else if (this.checkKeywords(['drone'])) {
             this.sourceImage = '/assets/images/tags/drone-show.svg';
-        } else if (this.isTitleInArray(this.selectedType.cf_859, ['Collaboration', 'image2', 'image3'])) {
+        } else if (this.checkKeywords(['collaboration'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/user_4.svg';
         } else if (this.checkKeywords(['digital'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/user_9.svg';
         } else if (this.checkKeywords(['firework'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/fireworks.png';
-        } else if (this.selectedType.cf_859.toLowerCase().includes('physical')) {
+        } else if (this.checkKeywords(['physical'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/user_8.svg';
-        } else if (this.isTitleInArray(this.selectedType.cf_859, ['Social Media', 'xxx', 'xxx'])) {
+        } else if (this.checkKeywords(['social'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/social.svg';
         } else if (this.checkKeywords(['vr'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/Booth & VR_1.png';
@@ -463,6 +463,10 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             this.sourceImage = '/assets/images/city_details/user_sliders/lighting fixture.png';
         } else if (this.checkKeywords(['installation', 'art'])) {
             this.sourceImage = '/assets/images/city_details/user_sliders/Installations & artworks_2.png';
+        } else if (this.checkKeywords(['fan'])) {
+            this.sourceImage = '/assets/images/city_details/user_sliders/Fanzone.png';
+        } else if (this.checkKeywords(['software'])) {
+            this.sourceImage = '/assets/images/city_details/user_sliders/software.png';
         } else {
             const defaultImages = this.getCityImg(this.selectedCityData.name);
             if (defaultImages) {
