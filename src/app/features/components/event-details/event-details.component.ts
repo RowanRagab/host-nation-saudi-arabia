@@ -28,6 +28,27 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
 
     updateYear(newDate: string) {
         console.log(newDate);
+        this.totalActivities = 0;
+        this.activatedRoute.paramMap.subscribe(params => {
+            this.currentCityCode = params.get('id');
+        });
+        if (this.currentCityCode) {
+            this.selectedCityData = this.allCities.find(city => city.camelCaseKey === this.currentCityCode);
+            this.selectedCityData ?
+                this.center = {
+                    lat: this.selectedCityData.data_lat,
+                    lng: this.selectedCityData.data_lng
+                } : this.center = {lat: 23.8859, lng: 45.0792};
+            this.zoom = 8;
+        }
+        
+        this.mainService.getDetails(this.selectedCityData?.camelCaseKey,newDate ).subscribe(
+            (res: any) => {
+                this.data = res.data.activity_typs
+                for (let i = 0; i < this.data.length; i++) {
+                    this.totalActivities += this.data[i].count
+                }
+            });
     }
 
     allCities = [

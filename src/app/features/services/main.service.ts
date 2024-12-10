@@ -13,8 +13,8 @@ export class MainService {
   constructor(private _http: HttpClient) {}
 
   // Existing methods
-  getCountries(): Observable<any> {
-    return this._http.get(`${environment.apiUrl}vtiger-potential/home_counters`);
+  getCountries(day=""): Observable<any> {
+    return this._http.get(`${environment.apiUrl}vtiger-potential/home_counters?date=${day}`);
   }
 
   getDetails(city: any,date: string): Observable<any> {

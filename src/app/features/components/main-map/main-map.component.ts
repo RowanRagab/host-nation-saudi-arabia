@@ -40,9 +40,6 @@ export class MainMapComponent implements  OnDestroy , OnInit {
   onWindowScroll() {
     this.isScrolled = window.pageYOffset > 50;
   }
-  updateYear(newDate: string) {
-    console.log(newDate);
-  }
   constructor(@Inject(PLATFORM_ID) private platformId: Object, private zone: NgZone, private _mainServ:MainService, private cdr: ChangeDetectorRef) {
   }
   ngOnInit(): void {
@@ -89,36 +86,62 @@ export class MainMapComponent implements  OnDestroy , OnInit {
     });
   }
 
+  updateYear(newDate: string) {
+    console.log(newDate);
+      const url = `vtiger-potential/home_counters?date=${newDate}`;
+    this._mainServ.getCountries(newDate).subscribe(res => {
+      this.activities = res.data;
+      this.activeCities = res.data.cities;
+      console.log(this.activeCities)
+      this.chartData = res.data.chart_data["x-axis"].map((country: any, index: number) => ({
+        country,
+        value: res.data.chart_data["y-axis"][index],
+      })).reverse();
+      this.initializeChart();
+    });
+  }
 
   initializeChart() {
     this.browserOnly(() => {
+      // Dispose of any existing chart instance
+      if (this.root) {
+        this.root.dispose();
+      }
+  
+      // Check if the chart container exists
+      const chartContainer = document.getElementById("chartcard");
+      if (!chartContainer) {
+        console.error("Chart container not found");
+        return;
+      }
+  
+      // Initialize the chart
       let root = am5.Root.new("chartcard");
-
+  
       // Set themes
       const myTheme = am5.Theme.new(root);
-
+  
       myTheme.rule("Label").setAll({
         fill: am5.color("#fff"),
         fontSize: "12px",
       });
-
-      root.setThemes([
-        am5themes_Animated.new(root),
-        myTheme,
-      ]);
-
+  
+      root.setThemes([am5themes_Animated.new(root), myTheme]);
+  
       // Create the chart container
-      let chart = root.container.children.push(am5xy.XYChart.new(root, {
-        panX: true,
-        panY: true,
-        wheelX: "panY",
-        wheelY: "zoomY",
-        pinchZoomY: true,
-      }));
-
+      let chart = root.container.children.push(
+        am5xy.XYChart.new(root, {
+          panX: true,
+          panY: true,
+          wheelX: "panY",
+          wheelY: "zoomY",
+          pinchZoomY: true,
+        })
+      );
+  
       let cursor = chart.set("cursor", am5xy.XYCursor.new(root, {}));
       cursor.lineX.set("visible", false);
-
+  
       // Create a category axis on the Y-axis for horizontal bars
       let yRenderer = am5xy.AxisRendererY.new(root, { minGridDistance: 10 });
       yRenderer.labels.template.setAll({
@@ -127,50 +150,58 @@ export class MainMapComponent implements  OnDestroy , OnInit {
         centerX: am5.p0,
         paddingRight: 10,
       });
-
-      let yAxis = chart.yAxes.push(am5xy.CategoryAxis.new(root, {
-        maxDeviation: 0.3,
-        categoryField: "country",
-        renderer: yRenderer,
-        tooltip: am5.Tooltip.new(root, {}),
-      }));
-
+  
+      let yAxis = chart.yAxes.push(
+        am5xy.CategoryAxis.new(root, {
+          maxDeviation: 0.3,
+          categoryField: "country",
+          renderer: yRenderer,
+          tooltip: am5.Tooltip.new(root, {}),
+        })
+      );
+  
       // Create a value axis on the X-axis for horizontal bars
-      let xAxis = chart.xAxes.push(am5xy.ValueAxis.new(root, {
-        maxDeviation: 0.3,
-        renderer: am5xy.AxisRendererX.new(root, { strokeOpacity: 0.1 }),
-      }));
-
+      let xAxis = chart.xAxes.push(
+        am5xy.ValueAxis.new(root, {
+          maxDeviation: 0.3,
+          renderer: am5xy.AxisRendererX.new(root, { strokeOpacity: 0.1 }),
+        })
+      );
+  
       // Create the series
-      let series = chart.series.push(am5xy.ColumnSeries.new(root, {
-        name: "Series 1",
-        xAxis: xAxis,
-        yAxis: yAxis,
-        valueXField: "value", // Switch to valueXField
-        categoryYField: "country", // Switch to categoryYField
-        tooltip: am5.Tooltip.new(root, { labelText: "{valueX}" }),
-      }));
-
+      let series = chart.series.push(
+        am5xy.ColumnSeries.new(root, {
+          name: "Series 1",
+          xAxis: xAxis,
+          yAxis: yAxis,
+          valueXField: "value", // Switch to valueXField
+          categoryYField: "country", // Switch to categoryYField
+          tooltip: am5.Tooltip.new(root, { labelText: "{valueX}" }),
+        })
+      );
+  
       series.columns.template.setAll({
         cornerRadiusBL: 5,
         cornerRadiusBR: 5,
         strokeOpacity: 0,
       });
-
+  
       // Alternate colors for the bars
       series.columns.template.adapters.add("fill", (fill, target) => {
         const columnIndex = series.columns.indexOf(target);
-        return columnIndex % 2 === 0 ? am5.color("#2e3569") : am5.color("#a154a1");
+        return columnIndex % 2 === 0
+          ? am5.color("#2e3569")
+          : am5.color("#a154a1");
       });
-
+  
       // Set data for the chart
       yAxis.data.setAll(this.chartData);
       series.data.setAll(this.chartData);
-
+  
       series.bullets.push(() => {
         return am5.Bullet.new(root, {
           locationX: 1,
-          field:'open',
+          field: "open",
           sprite: am5.Label.new(root, {
             text: "{valueX}",
             centerX: am5.p50,
@@ -182,14 +213,16 @@ export class MainMapComponent implements  OnDestroy , OnInit {
           }),
         });
       });
-
+  
       // Animate the chart
       series.appear(500);
       chart.appear(500, 50);
-
+  
+      // Save the root instance
       this.root = root;
     });
   }
+  
 
   ngOnDestroy() {
     // Clean up chart when the component is removed
