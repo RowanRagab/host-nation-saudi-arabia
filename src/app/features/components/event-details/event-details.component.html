@@ -129,10 +129,16 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav m-auto mb-2 mb-lg-0 text-center">
                 <li class="nav-item">
+                    <a class="nav-link" (click)="updateYear('')">
+                        All Activities
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" (click)="updateYear('2024-12-11')">
                         December 11<sup style="vertical-align: super;">th</sup>
                     </a>
                 </li>
+
                 <li class="nav-item">
                     <a class="nav-link" (click)="updateYear('2024-12-12')">
                         December 12<sup style="vertical-align: super;">th</sup>
