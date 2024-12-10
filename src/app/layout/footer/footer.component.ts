@@ -9,5 +9,9 @@ import { RouterLink } from '@angular/router';
   styleUrl: './footer.component.scss'
 })
 export class FooterComponent {
-
+  updateYear(newDate: string) {
+    console.log(newDate);
+    localStorage.setItem('date',newDate);
+  }
 }
+

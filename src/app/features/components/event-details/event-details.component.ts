@@ -20,6 +20,7 @@ import {NgClass, NgForOf, SlicePipe} from "@angular/common";
 })
 export class EventDetailsComponent implements OnInit, OnDestroy {
     isScrolled = false;
+    currentTab: string = '';
 
     @HostListener('window:scroll', [])
     onWindowScroll() {
@@ -27,7 +28,8 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
     }
 
     updateYear(newDate: string) {
-        console.log(newDate);
+        localStorage.setItem('date',newDate);
+        this.currentTab = localStorage.getItem('date') ?? '';
         this.totalActivities = 0;
         this.activatedRoute.paramMap.subscribe(params => {
             this.currentCityCode = params.get('id');
@@ -430,6 +432,8 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
+        this.currentTab = localStorage.getItem('date') ?? '';
+
         this.activatedRoute.paramMap.subscribe(params => {
             this.currentCityCode = params.get('id');
         });

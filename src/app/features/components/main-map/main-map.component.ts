@@ -35,6 +35,7 @@ export class MainMapComponent implements  OnDestroy , OnInit {
   currentMonth: string = '';
   currentYear: string = '';
   isScrolled = false;
+  currentTab:string='';
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
@@ -52,7 +53,7 @@ export class MainMapComponent implements  OnDestroy , OnInit {
     //   }, 30000);
     // });
 
-
+    this.currentTab = localStorage.getItem('date') ?? '';
     const now = new Date();
     this.currentDay = now.getDate().toString();
     this.currentMonth = now.toLocaleString('default', { month: 'short' }); // 'Dec'
@@ -88,7 +89,9 @@ export class MainMapComponent implements  OnDestroy , OnInit {
 
   updateYear(newDate: string) {
     console.log(newDate);
-      const url = `vtiger-potential/home_counters?date=${newDate}`;
+    localStorage.setItem('date',newDate);
+    this.currentTab = localStorage.getItem('date') ?? '';
+    const url = `vtiger-potential/home_counters?date=${newDate}`;
     this._mainServ.getCountries(newDate).subscribe(res => {
       this.activities = res.data;
       this.activeCities = res.data.cities;
