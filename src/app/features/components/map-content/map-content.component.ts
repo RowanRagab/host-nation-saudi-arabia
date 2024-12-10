@@ -34,7 +34,8 @@ export class MapContentComponent {
         {name: "Ras Tanura", camelCaseKey: "rasTanura"},
         {name: "Ras Al Khafji", camelCaseKey: "rasAlKhafji"},
         {name: "Hafar Al Batin", camelCaseKey: "hafarAlBatin"},
-        {name: "King Khalid Military City", camelCaseKey: "kingKhalidMilitaryCity"}
+        {name: "King Khalid Military City", camelCaseKey: "kingKhalidMilitaryCity"},
+        {name: "Al Khobar", camelCaseKey: "alkhobar"},
       ]
     },
     {
