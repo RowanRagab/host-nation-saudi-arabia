@@ -79,7 +79,7 @@ export class MainMapComponent implements  OnDestroy , OnInit {
     const url = `vtiger-potential/home_counters`;
     this._mainServ.getCountries().subscribe(res => {
       this.activities = res.data;
-      this.activeCities = res.data.cities
+      this.activeCities = res.data.cities;
       console.log(this.activeCities)
       this.chartData = res.data.chart_data["x-axis"].map((country: any, index: number) => ({
         country,
