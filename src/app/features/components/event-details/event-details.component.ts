@@ -377,6 +377,13 @@ export class EventDetailsComponent implements OnInit, OnDestroy {
             img: ['/assets/images/new-cities/xxxxx'],
             data_lng: 39.6069,
             data_lat: 24.8041
+        },
+        {
+            name: "Al Khobar",
+            camelCaseKey: "alkhobar",
+            img: ['/assets/images/new-cities/xxxxx'],
+            data_lng: 50.1971,
+            data_lat: 26.2172
         }
     ];
     map!: google.maps.Map
