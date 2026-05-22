@@ -192,6 +192,7 @@ export class MapContentComponent {
   }
 
   selectArea(key: string): void {
+    console.log(key);
     this.router.navigate([`/event-details/${key}`]);
   }
 
